@@ -29,6 +29,7 @@ urlpatterns = [
     path("ajax/usuarios/<int:id>/editar/", ajax_editar_usuario, name="ajax-editar-usuario"),
 
     path("ajax/questoes/criar/", ajax_criar_questao, name="ajax-criar-questao"),
+    path("ajax/questoes/assuntos/", ajax_assuntos_questao, name="ajax-assuntos-questao"),
     path("ajax/avaliacoes/criar/", ajax_criar_avaliacao, name="ajax-criar-avaliacao"),
     path("ajax/avaliacoes/bloco/", ajax_adicionar_bloco_avaliacao, name="ajax-adicionar-bloco-avaliacao"),
     path("ajax/textos-de-apoio/criar/", ajax_criar_texto, name="ajax-criar-texto"),

@@ -1,9 +1,40 @@
 from django import forms
+from django.urls import reverse
 from gabarita_if.models import *
 from gabarita_if.filters import AssuntoSelect
 
 
 class QuestaoForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        disciplina_id = self["disciplina"].value()
+        if hasattr(disciplina_id, "pk"):
+            disciplina_id = disciplina_id.pk
+
+        assunto = self.fields["assunto"]
+        assunto.queryset = (
+            Assunto.objects.filter(disciplina_id=disciplina_id)
+            if disciplina_id
+            else Assunto.objects.none()
+        )
+        if disciplina_id:
+            assunto.empty_label = "---------"
+            assunto.widget.attrs.pop("disabled", None)
+        else:
+            assunto.empty_label = "Selecione uma disciplina primeiro"
+            assunto.widget.attrs["disabled"] = True
+
+        self.fields["disciplina"].widget.attrs.update(
+            {
+                "data-htmx-assuntos": "true",
+                "hx-get": reverse("dashboard:ajax-assuntos-questao"),
+                "hx-trigger": "change",
+                "hx-target": "#assunto-field",
+                "hx-swap": "innerHTML",
+            }
+        )
+
     class Meta:
         model = Questao
         fields = "__all__"

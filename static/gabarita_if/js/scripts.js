@@ -167,11 +167,123 @@ window.addEventListener("DOMContentLoaded", () => {
 
   inicializarAssuntosDosBlocos(document);
   inicializarFiltrosDeAssunto(document);
+  inicializarTomSelectFiltros(document);
 });
 
 document.body.addEventListener("htmx:load", function (event) {
   inicializarFiltrosDeAssunto(event.detail.elt);
+  inicializarTomSelectFiltros(event.detail.elt);
 });
+
+document.body.addEventListener("htmx:beforeCleanupElement", function (event) {
+  const element = event.detail.elt;
+  const selects = [];
+  if (element?.matches?.("select.tomselect-filter")) selects.push(element);
+  element?.querySelectorAll?.("select.tomselect-filter").forEach((select) => selects.push(select));
+
+  selects.forEach((select) => {
+    if (select.tomselect) select.tomselect.destroy();
+  });
+});
+
+const tomSelectFiltros = {
+  id_disciplina: {
+    placeholder: "Selecionar disciplinas...",
+  },
+  id_assunto: {
+    placeholder: "Selecionar assuntos...",
+  },
+  id_ano: {
+    placeholder: "Selecionar anos...",
+  },
+  id_fonte: {
+    placeholder: "Selecionar fontes...",
+  },
+  id_dificuldade: {
+    placeholder: "Selecionar dificuldades...",
+  },
+  id_status: {
+    placeholder: "Selecionar status...",
+  },
+};
+
+function atualizarAssuntosTomSelect(disciplina, assunto) {
+  const disciplinaSelect = disciplina?.tomselect;
+  const assuntoSelect = assunto?.tomselect;
+  if (!disciplinaSelect || !assuntoSelect) return;
+
+  const disciplinasSelecionadas = new Set(
+    disciplinaSelect.items.map((id) => String(id))
+  );
+  const opcoesAssunto = Array.from(assunto.options).filter(
+    (option) => option.value
+  );
+
+  if (!disciplinasSelecionadas.size) {
+    assuntoSelect.clear(true);
+    assuntoSelect.clearOptions();
+    assuntoSelect.disable();
+    return;
+  }
+
+  const opcoesValidas = new Set(
+    opcoesAssunto
+      .filter((option) => disciplinasSelecionadas.has(option.dataset.disciplinaId))
+      .map((option) => option.value)
+  );
+
+  assuntoSelect.items.slice().forEach((id) => {
+    if (!opcoesValidas.has(String(id))) assuntoSelect.removeItem(id, true);
+  });
+
+  opcoesAssunto.forEach((option) => {
+    if (!opcoesValidas.has(option.value)) {
+      assuntoSelect.removeOption(option.value, true);
+    }
+  });
+
+  assuntoSelect.enable();
+  assuntoSelect.refreshOptions(false);
+}
+
+function inicializarTomSelectFiltros(container) {
+  if (!container || !window.TomSelect) return;
+
+  const selector = Object.keys(tomSelectFiltros)
+    .map((id) => `#${id}`)
+    .join(", ");
+  const selects = [];
+  if (container.matches?.(selector)) selects.push(container);
+  container.querySelectorAll?.(selector).forEach((select) => selects.push(select));
+
+  selects.forEach((select) => {
+    if (!select.closest("#filtros-wrapper")) return;
+    select.classList.add("tomselect-filter");
+    if (select.tomselect) return;
+
+    new TomSelect(select, {
+      plugins: {
+        remove_button: {
+          title: "Remover esta opção",
+        },
+      },
+      placeholder: tomSelectFiltros[select.id].placeholder,
+      maxItems: null,
+      hideSelected: true,
+      searchField: ["text"],
+      create: false,
+      render: {
+        item: (data, escape) => `<div>${escape(data.text)}</div>`,
+        option: (data, escape) => `<div>${escape(data.text)}</div>`,
+        no_results: () => '<div class="no-results">Nenhuma opção encontrada</div>',
+      },
+    });
+  });
+
+  const disciplina = document.querySelector("#filtros-wrapper #id_disciplina");
+  const assunto = document.querySelector("#filtros-wrapper #id_assunto");
+  if (disciplina && assunto) atualizarAssuntosTomSelect(disciplina, assunto);
+}
 
 function obterContainerBlocos() {
   return document.getElementById("containerBlocos") || document.getElementById("blocosQuestoes");
@@ -226,7 +338,7 @@ function inicializarFiltrosDeAssunto(container) {
   formularios.forEach((formulario) => {
     const disciplina = formulario.querySelector("#id_disciplina");
     const assunto = formulario.querySelector("#id_assunto");
-    if (disciplina && assunto) {
+    if (disciplina && assunto && !disciplina.hasAttribute("data-htmx-assuntos")) {
       atualizarOpcoesAssunto(disciplina, assunto, "---------");
     }
   });
@@ -246,6 +358,8 @@ function inicializarAssuntosDosBlocos(container) {
 
 document.addEventListener("change", function (event) {
   if (event.target.matches("#id_disciplina")) {
+    if (event.target.hasAttribute("data-htmx-assuntos")) return;
+
     const formulario = event.target.closest("form");
     const assunto = formulario?.querySelector("#id_assunto");
     if (assunto) atualizarOpcoesAssunto(event.target, assunto, "---------");
@@ -256,6 +370,17 @@ document.addEventListener("change", function (event) {
     atualizarAssuntosDoBloco(event.target.closest(".bloco-item"));
   }
 });
+
+document.addEventListener(
+  "change",
+  function (event) {
+    if (!event.target.matches("#filtros-wrapper #id_disciplina")) return;
+
+    const assunto = document.querySelector("#filtros-wrapper #id_assunto");
+    if (assunto) atualizarAssuntosTomSelect(event.target, assunto);
+  },
+  true
+);
 
 document.addEventListener("submit", function (event) {
   if (!event.target.matches("#crud-form")) return;

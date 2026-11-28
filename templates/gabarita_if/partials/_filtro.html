@@ -27,13 +27,15 @@
               hx-swap="innerHTML"
               hx-push-url="true">
               <div id="filtros-wrapper" class="position-relative mb-3">
+                <p class="form-text mb-3">
+                  Pesquise e selecione uma ou mais opções em cada filtro.
+                </p>
+
                 <div class="row mb-3">
                   <div class="col-12">{{ filtro.form.disciplina|as_crispy_field }}</div>
                 </div>
 
-                <div class="row mb-3">
-                  <div class="col-12">{{ filtro.form.assunto|as_crispy_field }}</div>
-                </div>
+                {% include "gabarita_if/partials/_filtro_assunto.html" %}
 
                 <div class="row mb-3">
                   <div class="col-12">{{ filtro.form.fonte|as_crispy_field }}</div>
@@ -74,8 +76,6 @@
                 <a
                   href="{% if caderno_id %}{% url 'gabarita_if:detalhar-caderno' caderno_id %}{% else %}{% url 'gabarita_if:questoes' %}{% endif %}"
                   class="ms-auto btn shadow-none d-flex align-items-center justify-content-center border-0"
-                  hx-target="#page-content"
-                  hx-swap="innerHTML show:window:top"
                 >
                   <i class="fa-solid fa-eraser me-2" aria-hidden="true"></i>
                   Limpar filtros

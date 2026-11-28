@@ -9,7 +9,15 @@ from django.template.loader import render_to_string
 from django.utils import timezone
 from xhtml2pdf import pisa
 from gabarita_if.filters import QuestaoFiltro
-from gabarita_if.models import *
+from gabarita_if.models import (
+    Assunto,
+    Avaliacao,
+    Caderno,
+    Disciplina,
+    Fonte,
+    Questao,
+    RespostaQuestao,
+)
 from random import shuffle
 
 
@@ -84,6 +92,16 @@ def questoes(request):
         request=request,
     )
 
+    if (
+        request.htmx
+        and request.headers.get("HX-Target") == "filtro-assunto"
+    ):
+        return render(
+            request,
+            "gabarita_if/partials/_filtro_assunto.html",
+            {"filtro": filtro},
+        )
+
     questoes = filtro.qs.order_by("id")
 
     # 1 questão por página
@@ -125,9 +143,9 @@ def questoes(request):
 def gerar_pdf_questoes(request):
     """Gera PDF com todas as questões filtradas."""
 
-    assunto_id = request.GET.get("assunto")
+    assunto_ids = request.GET.getlist("assunto")
 
-    if not assunto_id or assunto_id == "":
+    if not assunto_ids:
         messages.error(
             request,
             "⚠️ Selecione um ASSUNTO nos filtros para exportar o PDF!",
@@ -167,65 +185,39 @@ def gerar_pdf_questoes(request):
     # Filtros aplicados
     filtros_aplicados = {}
 
-    disciplina_id = request.GET.get("disciplina")
-
-    if disciplina_id:
-        try:
-            disciplina = Questao.objects.get(
-                disciplina_id=disciplina_id
-            ).disciplina
-
-            filtros_aplicados["Disciplina"] = disciplina.nome
-
-        except Exception:
-            filtros_aplicados["Disciplina"] = f"ID {disciplina_id}"
-
-    assunto_id_value = request.GET.get("assunto")
-
-    if assunto_id_value:
-        try:
-            assunto = Questao.objects.get(
-                assunto_id=assunto_id_value
-            ).assunto
-
-            filtros_aplicados["Assunto"] = assunto.nome
-
-        except Exception:
-            filtros_aplicados["Assunto"] = (
-                f"ID {assunto_id_value}"
+    for parametro, modelo, rotulo in (
+        ("disciplina", Disciplina, "Disciplina"),
+        ("assunto", Assunto, "Assunto"),
+        ("fonte", Fonte, "Fonte"),
+    ):
+        ids = request.GET.getlist(parametro)
+        if ids:
+            nomes_por_id = {
+                str(obj.pk): str(obj)
+                for obj in modelo.objects.filter(pk__in=ids)
+            }
+            filtros_aplicados[rotulo] = ", ".join(
+                nomes_por_id.get(str(pk), f"ID {pk}") for pk in ids
             )
 
-    fonte_id = request.GET.get("fonte")
+    anos = request.GET.getlist("ano")
+    if anos:
+        filtros_aplicados["Ano"] = ", ".join(anos)
 
-    if fonte_id:
-        try:
-            fonte = Questao.objects.get(
-                fonte_id=fonte_id
-            ).fonte
+    dificuldades = request.GET.getlist("dificuldade")
+    if dificuldades:
+        dificuldade_map = dict(
+            Questao._meta.get_field("dificuldade").choices
+        )
+        filtros_aplicados["Dificuldade"] = ", ".join(
+            dificuldade_map.get(valor, valor) for valor in dificuldades
+        )
 
-            filtros_aplicados["Fonte"] = fonte.nome
-
-        except Exception:
-            filtros_aplicados["Fonte"] = f"ID {fonte_id}"
-
-    dificuldade = request.GET.get("dificuldade")
-
-    if dificuldade:
-        filtros_aplicados["Dificuldade"] = dificuldade
-
-    status = request.GET.get("status")
-
-    if status:
-        status_map = {
-            "respondidas": "Respondidas",
-            "nao_respondidas": "Não Respondidas",
-            "corretas": "Corretas",
-            "incorretas": "Incorretas",
-        }
-
-        filtros_aplicados["Status"] = status_map.get(
-            status,
-            status,
+    status_map = dict(QuestaoFiltro.STATUS_OPCOES)
+    statuses = request.GET.getlist("status")
+    if statuses:
+        filtros_aplicados["Status"] = ", ".join(
+            status_map.get(status, status) for status in statuses
         )
 
     codigo = request.GET.get("codigo")
@@ -248,9 +240,12 @@ def gerar_pdf_questoes(request):
         content_type="application/pdf"
     )
 
+    assunto_ids_validos = Assunto.objects.filter(
+        pk__in=assunto_ids
+    ).values_list("pk", flat=True)
     filename = (
         f"questoes_assunto_"
-        f"{assunto_id}_"
+        f"{'_'.join(str(pk) for pk in assunto_ids_validos)}_"
         f"{datetime.now().strftime('%Y%m%d_%H%M%S')}.pdf"
     )
 

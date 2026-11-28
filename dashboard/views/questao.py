@@ -1,5 +1,6 @@
 # dashboard/views/questao.py
-from django.http import HttpResponse
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.http import HttpResponse, HttpResponseBadRequest
 from reportlab.pdfgen import canvas
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required, permission_required
@@ -113,6 +114,26 @@ def ajax_criar_questao(request):
     if request.method == "POST":
         return render_form_response(request, context)
     return render(request, "editar.html", context)
+
+
+@login_required
+def ajax_assuntos_questao(request):
+    if not (
+        request.user.has_perm("gabarita_if.add_questao")
+        or request.user.has_perm("gabarita_if.change_questao")
+    ):
+        raise PermissionDenied
+
+    disciplina_id = request.GET.get("disciplina", "").strip()
+    form = QuestaoForm()
+    if disciplina_id:
+        try:
+            disciplina = form.fields["disciplina"].clean(disciplina_id)
+        except ValidationError:
+            return HttpResponseBadRequest("Disciplina inválida.")
+        form = QuestaoForm(initial={"disciplina": disciplina})
+
+    return render(request, "dashboard/partials/_assunto_field.html", {"form": form})
 
 
 @login_required

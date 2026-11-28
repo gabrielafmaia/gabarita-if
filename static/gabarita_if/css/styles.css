@@ -2031,11 +2031,11 @@ user agent stylesheet div {
   font-weight: bold;
   text-align: center;
   margin-bottom: 48px;
-  color: var(--secondary-color);
 }
 
 .section-gradient {
-  background: linear-gradient(to bottom right, var(--primary-color), var(--secondary-color));
+  background: linear-gradient(to bottom right, var(--bs-gray-100), #f1f1f1);
+  border: 1px solid var(--bs-gray-300);
 }
 
 .progress-bar.progress-bar-striped.progress-bar-animated,
@@ -2485,8 +2485,7 @@ main .accordion:has(.show) {
 }
 
 .nav.nav-tabs .nav-link.active {
-  background-color: var(--primary-color) !important;
-  color: var(--bs-white) !important;
+  font-weight: 600;
 }
 
 .nav-pills {
@@ -2747,8 +2746,73 @@ fieldset:disabled .btn {
 #filtros-wrapper {
   width: 100%;
   max-width: 100%;
-  overflow: hidden;
+  overflow: visible;
   position: relative;
+}
+
+#filtros-wrapper .ts-wrapper {
+  width: 100%;
+  min-width: 0;
+}
+
+#filtros-wrapper .ts-wrapper.form-select {
+  min-height: 0;
+  padding: 0;
+  border: 0 !important;
+  background: transparent;
+}
+
+#filtros-wrapper .ts-wrapper .ts-control {
+  min-height: calc(1.5em + 0.75rem + 4px);
+  padding: 0.375rem 0.75rem;
+  border: 2px solid #eee !important;
+  border-radius: 10px;
+  background-color: var(--bs-white);
+  box-shadow: none;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+#filtros-wrapper .ts-wrapper.focus .ts-control {
+  border-color: #4cc49e;
+  box-shadow: 0 0 0 0.2rem rgba(76, 196, 158, 0.15);
+}
+
+#filtros-wrapper .ts-wrapper .ts-control input {
+  font: inherit;
+}
+
+#filtros-wrapper .ts-wrapper .ts-control > .item {
+  margin: 0.125rem 0.25rem 0.125rem 0;
+  padding: 0.125rem 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: #e8f6f1;
+  color: #176b50;
+}
+
+#filtros-wrapper .ts-wrapper .remove {
+  border: 0;
+  color: inherit;
+}
+
+#filtros-wrapper .ts-wrapper.disabled .ts-control {
+  background-color: var(--bs-secondary-bg);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+#filtros-wrapper .ts-dropdown {
+  z-index: 20;
+  border-color: #dee2e6;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.25rem 0.75rem rgba(33, 37, 41, 0.12);
+}
+
+#filtros-wrapper .ts-dropdown .no-results {
+  padding: 0.5rem 0.75rem;
+  color: var(--bs-secondary-color);
 }
 
 #filtros-wrapper .select2-container {
