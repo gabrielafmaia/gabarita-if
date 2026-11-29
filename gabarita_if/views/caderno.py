@@ -48,8 +48,8 @@ def processar_blocos(post_data, caderno):
         if caderno.dificuldade:
             questoes = questoes.filter(dificuldade__in=caderno.dificuldade)
 
-        if caderno.instituicao_id:
-            questoes = questoes.filter(fonte_id=caderno.instituicao_id)
+        if caderno.fonte_id:
+            questoes = questoes.filter(fonte_id=caderno.fonte_id)
 
         # O status é relativo às respostas avulsas do usuário. Respostas de
         # avaliações não devem alterar o filtro do Caderno.
@@ -98,7 +98,7 @@ def extrair_blocos(post_data):
             "indice": indice,
             "disciplina": post_data.get(f"blocos[{indice}][disciplina]", ""),
             "assuntos": assuntos,
-            "quantidade": int(post_data.get(f"blocos[{indice}][quantidade]", 10) or 10),
+            "quantidade": int(post_data.get(f"blocos[{indice}][quantidade]", 0) or 0),
         })
     return blocos
 
@@ -174,7 +174,7 @@ def _contexto_formulario_caderno(form, titulo_modal, is_edicao, **kwargs):
                     if instancia and instancia.assunto_id
                     else []
                 ),
-                "quantidade": instancia.questoes.count() if instancia and instancia.questoes.exists() else 10,
+                "quantidade": instancia.questoes.count() if instancia else 0,
             }]
     return contexto
 
@@ -480,7 +480,7 @@ def detalhar_caderno(request, id):
 
 @login_required
 def ajax_editar_caderno(request, id):
-    caderno = get_object_or_404(Caderno, id=id)
+    caderno = get_object_or_404(Caderno, id=id, usuario=request.user)
 
     if request.method == "POST":
         post_data = preparar_dados_caderno(
@@ -520,7 +520,7 @@ def ajax_editar_caderno(request, id):
 
 @login_required
 def ajax_remover_caderno(request, id):
-    caderno = get_object_or_404(Caderno, id=id)
+    caderno = get_object_or_404(Caderno, id=id, usuario=request.user)
 
     if request.method == "POST":
         caderno.delete()

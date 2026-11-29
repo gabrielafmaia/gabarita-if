@@ -2767,7 +2767,7 @@ fieldset:disabled .btn {
   line-height: 1.5;
 }
 
-.ts-wrapper.form-select-sm .ts-control {
+.ts-wrapper.form-select-sm .ts-control, .ts-wrapper.multi.has-items .ts-control{
   min-height: calc(1.5em + 0.5rem + 4px);
   padding: 0.25rem 0.5rem;
   font-size: 0.875rem;
@@ -2819,20 +2819,6 @@ padding-bottom: 0.25rem;
 
 #crud-modal .ts-dropdown {
   z-index: 1060;
-}
-
-#filtros-wrapper .select2-container {
-  width: 100% !important;
-  max-width: 100% !important;
-}
-
-#filtros-wrapper .select2-dropdown {
-  width: 100% !important;
-  max-width: 100% !important;
-  position: absolute !important;
-  left: 0 !important;
-  right: 0 !important;
-  box-sizing: border-box !important;
 }
 
 .modal {

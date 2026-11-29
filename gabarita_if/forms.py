@@ -6,10 +6,10 @@ from .models import Assunto, Caderno, Fonte
 
 class CadernoForm(forms.ModelForm):
     # Campos extras para os filtros da interface visual
-    instituicao = forms.ModelChoiceField(
+    fonte = forms.ModelChoiceField(
         queryset=Fonte.objects.all(),
         required=False,
-        empty_label='Instituições: Todas',
+        empty_label='Fontes: Todas',
         widget=forms.Select(attrs={'class': 'form-select form-select-sm'})
     )
     
@@ -30,7 +30,7 @@ class CadernoForm(forms.ModelForm):
             'nome': forms.TextInput(
                 attrs={
                     'class': 'form-control',
-                    'placeholder': 'Ex.: Caderno de Matemática',
+                    'placeholder': 'Ex: Caderno de Erros',
                 }
             ),
             'cor': forms.TextInput(
@@ -46,9 +46,16 @@ class CadernoForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.fields["status_questao"].required = False
         if self.instance and self.instance.pk:
-            self.fields['instituicao'].initial = self.instance.instituicao_id
+            self.fields['fonte'].initial = self.instance.fonte_id
             self.fields['dificuldade'].initial = self.instance.dificuldade or []
+
+    def clean_status_questao(self):
+        return (
+            self.cleaned_data.get("status_questao")
+            or Caderno._meta.get_field("status_questao").get_default()
+        )
 
     def clean(self):
         cleaned_data = super().clean()
@@ -96,7 +103,7 @@ class ComentarioForm(forms.Form):
             attrs={
                 "class": "form-control",
                 "rows": 3,
-                "placeholder": "Escreva um comentário...",
+                "placeholder": "Escreva um comentário",
                 "maxlength": "2000",
             }
         ),

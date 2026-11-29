@@ -352,6 +352,7 @@ def baixar_caderno(request, pk):
     caderno = get_object_or_404(
         Caderno,
         pk=pk,
+        usuario=request.user,
     )
 
     questoes = caderno.questoes.all()

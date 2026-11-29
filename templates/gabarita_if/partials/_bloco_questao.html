@@ -47,7 +47,7 @@
         type="text"
         class="form-control text-center bg-white input-qtd"
         name="blocos[{{ numero|add:'-1' }}][quantidade]"
-        value="{{ bloco.quantidade|default:10 }}"
+        value="{{ bloco.quantidade|default:0 }}"
         readonly />
 
       <button class="btn btn-outline-secondary btn-qtd-plus" type="button">+</button>

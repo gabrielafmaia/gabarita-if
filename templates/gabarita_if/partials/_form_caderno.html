@@ -24,7 +24,7 @@
     <div class="row g-4">
 
     <div class="col-lg-8">
-      <section class="caderno-section caderno-identidade mb-4">
+      <section class="caderno-section caderno-identidade mb-3">
         <div class="section-heading">
           <span class="section-icon"><i class="fa-solid fa-pen"></i></span>
           <div>
@@ -44,16 +44,16 @@
       </div>
       </section>
 
-      <section class="caderno-section mb-4">
+      <section class="caderno-section mb-3">
         <div class="section-heading mb-3">
           <span class="section-icon"><i class="fa-solid fa-sliders"></i></span>
           <div>
-            <h6 class="mb-1">Filtros da lista</h6>
+            <h6 class="mb-1">Filtros gerais</h6>
             <p class="text-muted small mb-0">Escolha quais questões devem fazer parte do caderno.</p>
           </div>
         </div>
 
-        <div class="mb-3">
+        <div class="mb-2">
         <label class="form-label text-muted mb-2">Apenas questões que</label>
         <div class="d-flex flex-wrap gap-2 pill-group">
           <input type="radio" class="btn-check" name="status_questao" id="status_todas" value="todas" {% if form.status_questao.value == 'todas' %}checked{% endif %} />
@@ -75,9 +75,9 @@
 
 
       <div class="mb-0">
-        <label class="form-label text-muted mb-2">Filtros gerais</label>
+        <label class="form-label text-muted mb-2">Fonte</label>
         <div class="row g-2 mb-2">
-          <div class="col-md-6">{{ form.instituicao }}</div>
+          <div class="col-md-6">{{ form.fonte }}</div>
         </div>
         <div class="mt-2">
           <label class="form-label text-muted mb-1">Dificuldade</label>
@@ -140,11 +140,11 @@
 
         <div class="summary-item mb-2">
           <span class="small text-muted d-block">Total de questões:</span>
-          <strong class="fs-5" id="resumoTotal">10</strong>
+          <strong class="fs-5" id="resumoTotal">0</strong>
         </div>
 
         <div class="summary-item mb-2">
-          <span class="small text-muted d-block">Instituições</span>
+          <span class="small text-muted d-block">Fontes</span>
           <span class="small fw-semibold text-dark">Todas</span>
         </div>
 

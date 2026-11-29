@@ -613,10 +613,10 @@ document.addEventListener("click", function (event) {
   const input = event.target.closest(".input-group")?.querySelector(".input-qtd");
   if (!input) return;
 
-  let valor = Number(input.value) || 1;
+  let valor = Number(input.value) || 0;
   if (mais) valor++;
   if (menos) valor--;
-  if (valor < 1) valor = 1;
+  if (valor < 0) valor = 0;
   if (valor > 100) valor = 100;
 
   input.value = valor;
