@@ -36,7 +36,7 @@ def _salvar_blocos_avaliacao(post_data, avaliacao):
         blocos.append(bloco)
         qs = Questao.objects.filter(disciplina_id=disciplina)
         if assunto:
-            qs = qs.filter(assunto_id=assunto)
+            qs = qs.filter(assunto__id=assunto)
         if ano:
             qs = qs.filter(ano=ano)
         disponiveis = list(qs)

@@ -179,6 +179,18 @@ def ajax_detalhar_questao(request, id):
                         "many": False,
                     }
                 )
+
+        for field in questao._meta.many_to_many:
+            if no_check or field.name in fields:
+                selected_fields.append(
+                    {
+                        "label": field.verbose_name,
+                        "value": getattr(questao, field.name).all(),
+                        "safe": False,
+                        "many": True,
+                    }
+                )
+
         return selected_fields
 
     context = {
@@ -240,7 +252,7 @@ def baixar_pdf_questoes(request):
     assunto = request.GET.get("assunto", "").strip()
 
     if assunto:
-        questoes = Questao.objects.filter(assunto_id=assunto)
+        questoes = Questao.objects.filter(assunto__id=assunto).distinct()
     else:
         questoes = Questao.objects.all()
 

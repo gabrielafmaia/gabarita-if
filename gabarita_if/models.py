@@ -1,7 +1,6 @@
 from django.db import models
 from django.conf import settings
 from tinymce.models import HTMLField
-from django.utils.html import strip_tags
 from django.utils import timezone
 import random
 from datetime import timedelta
@@ -41,7 +40,7 @@ class Fonte(models.Model):
 class Questao(models.Model):
     ano = models.PositiveIntegerField(verbose_name="Ano")
     disciplina = models.ForeignKey(Disciplina, on_delete=models.PROTECT)
-    assunto = models.ForeignKey(Assunto, on_delete=models.PROTECT)
+    assunto = models.ManyToManyField(Assunto, through="QuestaoAssunto", verbose_name="Assuntos")
     fonte = models.ForeignKey(Fonte, on_delete=models.PROTECT)
     dificuldade = models.CharField(max_length=10, choices=[("Fácil", "Fácil"),("Média", "Média"),("Difícil", "Difícil")])
     enunciado = HTMLField()
@@ -59,8 +58,7 @@ class Questao(models.Model):
         verbose_name_plural = "Questões"
 
     def __str__(self):
-        enunciado = strip_tags(self.enunciado)
-        return enunciado[:50]
+        return self.codigo
 
     @classmethod
     def _generate_unique_codigo(cls):
@@ -95,6 +93,27 @@ class Questao(models.Model):
             "C": self.alternativa_c,
             "D": self.alternativa_d,
         }
+
+
+class QuestaoAssunto(models.Model):
+    questao = models.ForeignKey(
+        Questao,
+        on_delete=models.CASCADE,
+        related_name="assunto_relacoes",
+    )
+    assunto = models.ForeignKey(
+        Assunto,
+        on_delete=models.PROTECT,
+        related_name="questao_relacoes",
+    )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=("questao", "assunto"),
+                name="uq_questao_assunto",
+            )
+        ]
 
 
 class Comentario(models.Model):

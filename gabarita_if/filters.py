@@ -175,5 +175,5 @@ class QuestaoFiltro(filters.FilterSet):
 
     def filtrar_assunto(self, queryset, name, values):
         if values:
-            return queryset.filter(assunto__in=values)
+            return queryset.filter(assunto__in=values).distinct()
         return queryset

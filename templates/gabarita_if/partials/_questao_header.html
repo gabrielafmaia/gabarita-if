@@ -3,9 +3,11 @@
     {{ object.fonte }} <span class="mx-2 fs-4">•</span> Código da Questão:
     <span class="codigo-questao ms-1 me-2">{{ object.codigo }}</span>
   </p>
-  <div class="d-flex gap-2 align-items-center">
+  <div class="d-flex gap-1 align-items-center">
     <span class="badge">{{ object.disciplina }}</span>
-    <span class="badge">{{ object.assunto }}</span>
+    {% for assunto in object.assunto.all %}
+      <span class="badge">{{ assunto }}</span>
+    {% endfor %}
     <span
       class="badge"
       style="

@@ -1,7 +1,7 @@
 from django import forms
 from django.urls import reverse
 from gabarita_if.models import *
-from gabarita_if.filters import AssuntoSelect
+from gabarita_if.filters import AssuntoMultipleSelect
 
 
 class QuestaoForm(forms.ModelForm):
@@ -39,21 +39,24 @@ class QuestaoForm(forms.ModelForm):
         model = Questao
         fields = "__all__"
         widgets = {
-            "assunto": AssuntoSelect,
+            "disciplina": forms.Select(attrs={"class": "form-select"}),
+            "assunto": AssuntoMultipleSelect(attrs={"class": "form-select"}),
+            "dificuldade": forms.Select(attrs={"class": "form-select"}),
+            "fonte": forms.Select(attrs={"class": "form-select"}),
             "ano": forms.NumberInput(attrs={
                 "class": "form-control",
-                "min": "1900",
-                "max": "2100",
-                "placeholder": "Ex.: 2024",
+                "placeholder": "Ex: 2026",
             }),
         }
 
     def clean(self):
         cleaned_data = super().clean()
         disciplina = cleaned_data.get("disciplina")
-        assunto = cleaned_data.get("assunto")
+        assuntos = cleaned_data.get("assunto", [])
 
-        if disciplina and assunto and assunto.disciplina_id != disciplina.id:
+        if disciplina and any(
+            assunto.disciplina_id != disciplina.id for assunto in assuntos
+        ):
             self.add_error(
                 "assunto",
                 "Selecione um assunto pertencente à disciplina escolhida.",
@@ -63,16 +66,11 @@ class QuestaoForm(forms.ModelForm):
 
 
 class AvaliacaoForm(forms.ModelForm):
-    # Sobrescrita do campo ano para aceitar entrada de texto/número com limites de ano
     ano = forms.IntegerField(
         label="Ano",
-        min_value=1900,
-        max_value=2100,
         widget=forms.NumberInput(attrs={
             'placeholder': 'Ex: 2026',
             'class': 'form-control',
-            'min': '1900',
-            'max': '2100'
         })
     )
 
@@ -119,4 +117,3 @@ class TextoApoioForm(forms.ModelForm):
     class Meta:
         model = TextoApoio
         fields = "__all__"
-

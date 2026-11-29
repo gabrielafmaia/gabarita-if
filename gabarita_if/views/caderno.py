@@ -37,7 +37,7 @@ def processar_blocos(post_data, caderno):
         if disciplina:
             questoes = questoes.filter(disciplina_id=disciplina)
         if assunto:
-            questoes = questoes.filter(assunto_id=assunto)
+            questoes = questoes.filter(assunto__id=assunto)
         if caderno.dificuldade:
             questoes = questoes.filter(dificuldade__in=caderno.dificuldade)
 

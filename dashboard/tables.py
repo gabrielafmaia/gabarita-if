@@ -17,6 +17,9 @@ class QuestaoTabela(TabelaBase):
     def render_enunciado(self, value):
         return strip_tags(value)[:50] + "..."
 
+    def render_assunto(self, value):
+        return ", ".join(str(assunto) for assunto in value.all())
+
     class Meta:
         model = Questao
         fields = [

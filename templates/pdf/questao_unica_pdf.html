@@ -122,7 +122,14 @@
     <div class="info-box">
         <p><strong>Código:</strong> {{ questao.codigo }}</p>
         <p><strong>Disciplina:</strong> {{ questao.disciplina.nome }}</p>
-        <p><strong>Assunto:</strong> {{ questao.assunto.nome }}</p>
+        <p>
+            <strong>Assuntos:</strong>
+            {% for assunto in questao.assunto.all %}
+                {{ assunto.nome }}{% if not forloop.last %}, {% endif %}
+            {% empty %}
+                —
+            {% endfor %}
+        </p>
         <p><strong>Fonte:</strong> {{ questao.fonte.nome }}</p>
         <p>
             <strong>Dificuldade:</strong> 
