@@ -24,6 +24,7 @@ class QuestaoTabela(TabelaBase):
         model = Questao
         fields = [
             "id",
+            "codigo",
             "disciplina",
             "assunto",
             "enunciado",

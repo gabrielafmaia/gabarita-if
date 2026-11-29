@@ -24,19 +24,32 @@ def _salvar_blocos_avaliacao(post_data, avaliacao):
     questoes = []
     for index in indices:
         disciplina = post_data.get(f"blocos[{index}][disciplina]")
-        assunto = post_data.get(f"blocos[{index}][assunto]")
-        if not disciplina and not assunto:
+        assuntos = [
+            assunto
+            for assunto in post_data.getlist(f"blocos[{index}][assuntos]")
+            if assunto
+        ]
+        if not assuntos:
+            assunto = post_data.get(f"blocos[{index}][assunto]")
+            assuntos = [assunto] if assunto else []
+        if not disciplina and not assuntos:
             continue
         ano = post_data.get(f"blocos[{index}][ano]") or ""
         try:
             quantidade = max(1, min(int(post_data.get(f"blocos[{index}][quantidade]", 10) or 10), 100))
         except (TypeError, ValueError):
             quantidade = 10
-        bloco = {"indice": index, "disciplina": disciplina, "assunto": assunto, "ano": ano, "quantidade": quantidade}
+        bloco = {
+            "indice": index,
+            "disciplina": disciplina,
+            "assuntos": assuntos,
+            "ano": ano,
+            "quantidade": quantidade,
+        }
         blocos.append(bloco)
         qs = Questao.objects.filter(disciplina_id=disciplina)
-        if assunto:
-            qs = qs.filter(assunto__id=assunto)
+        if assuntos:
+            qs = qs.filter(assunto__id__in=assuntos).distinct()
         if ano:
             qs = qs.filter(ano=ano)
         disponiveis = list(qs)
@@ -52,6 +65,18 @@ def _salvar_blocos_avaliacao(post_data, avaliacao):
 def _contexto_form_avaliacao(form, titulo_modal):
     instance = form.instance
     blocos = getattr(instance, "blocos", []) if instance and instance.pk else []
+    blocos_normalizados = []
+    for bloco in blocos:
+        assuntos = bloco.get("assuntos")
+        if assuntos is None:
+            assuntos = bloco.get("assunto", [])
+        if not isinstance(assuntos, (list, tuple)):
+            assuntos = [assuntos]
+        blocos_normalizados.append({
+            **bloco,
+            "assuntos": [str(assunto) for assunto in assuntos if assunto],
+        })
+    blocos = blocos_normalizados
     return {
         "partial_form": "dashboard/partials/_form_avaliacao.html",
         "form": form,

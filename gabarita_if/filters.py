@@ -154,6 +154,7 @@ class QuestaoFiltro(filters.FilterSet):
         respostas = RespostaQuestao.objects.filter(
             usuario=self.request.user,
             tentativa=None,
+            resposta_atual=True,
         )
         respondidas = respostas.values("questao_id")
         status_q = Q()

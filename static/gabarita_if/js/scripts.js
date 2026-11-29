@@ -301,7 +301,7 @@ function obterConfiguracaoTomSelect(select) {
       configuracoesDoCampo?.placeholder ||
       select.dataset.placeholder ||
       opcaoVazia?.textContent.trim() ||
-      "Selecione uma opção...",
+      "Selecione uma opção",
     maxItems: select.multiple ? null : 1,
   };
 }
@@ -325,6 +325,7 @@ function inicializarTomSelect(container) {
       },
       maxItems: configuracao.maxItems,
       placeholder: configuracao.placeholder,
+      hidePlaceholder: true,
       hideSelected: true,
       searchField: ["text"],
       create: false,
@@ -355,7 +356,13 @@ function atualizarOpcoesAssunto(disciplina, assunto, textoOpcaoVazia) {
   const valorAssunto = assunto.tomselect
     ? assunto.tomselect.getValue()
     : assunto.value;
-  const assuntosSelecionados = (Array.isArray(valorAssunto) ? valorAssunto : [valorAssunto])
+  const assuntosSelecionados = (
+    Array.isArray(valorAssunto)
+      ? valorAssunto
+      : assunto.multiple
+        ? Array.from(assunto.selectedOptions, (option) => option.value)
+        : [valorAssunto]
+  )
     .filter(Boolean)
     .map(String);
   if (!assunto._opcoesAssunto) {
@@ -420,7 +427,14 @@ function atualizarOpcoesAssunto(disciplina, assunto, textoOpcaoVazia) {
   });
 
   assunto.disabled = !disciplinaId;
-  assunto.value = assuntosValidosSelecionados[0] || "";
+  if (assunto.multiple) {
+    const selecionados = new Set(assuntosValidosSelecionados);
+    Array.from(assunto.options).forEach((option) => {
+      option.selected = selecionados.has(option.value);
+    });
+  } else {
+    assunto.value = assuntosValidosSelecionados[0] || "";
+  }
 }
 
 function inicializarFiltrosDeAssunto(container) {
@@ -569,7 +583,7 @@ document.addEventListener("click", function (event) {
 
     const assuntoSelect = b.querySelector(".assunto-select");
     if (assuntoSelect) {
-      assuntoSelect.name = `blocos[${i}][assunto]`;
+      assuntoSelect.name = `blocos[${i}][assuntos]`;
       assuntoSelect.id = `assunto_${i}`;
       const lblA = b.querySelectorAll(`label[for]`);
       lblA.forEach(function (l) {

@@ -75,6 +75,7 @@
 
                 <a
                   href="{% if caderno_id %}{% url 'gabarita_if:detalhar-caderno' caderno_id %}{% else %}{% url 'gabarita_if:questoes' %}{% endif %}"
+                  hx-boost="false"
                   class="ms-auto btn shadow-none d-flex align-items-center justify-content-center border-0"
                 >
                   <i class="fa-solid fa-eraser me-2" aria-hidden="true" style="font-size: 1.1rem"></i>

@@ -14,10 +14,10 @@
       </select>
     </div>
     <div class="col-md-5">
-      <label class="form-label mb-1">Assunto</label>
-      <select class="form-select form-select-sm assunto-select" name="blocos[{{ numero|add:'-1' }}][assunto]" disabled>
+      <label class="form-label mb-1">Assuntos</label>
+      <select class="form-select form-select-sm assunto-select" name="blocos[{{ numero|add:'-1' }}][assuntos]" multiple disabled>
         <option value="">Selecione uma disciplina primeiro</option>
-        {% for assunto in assuntos %}<option value="{{ assunto.id }}" data-disciplina-id="{{ assunto.disciplina_id }}" {% if assunto.id|stringformat:'s' == bloco.assunto|stringformat:'s' %}selected{% endif %}>{{ assunto.nome }}</option>{% endfor %}
+        {% for assunto in assuntos %}<option value="{{ assunto.id }}" data-disciplina-id="{{ assunto.disciplina_id }}" {% if assunto.id|stringformat:'s' in bloco.assuntos %}selected{% endif %}>{{ assunto.nome }}</option>{% endfor %}
       </select>
     </div>
     <div class="col-md-2">

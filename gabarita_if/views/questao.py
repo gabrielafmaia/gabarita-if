@@ -32,7 +32,8 @@ def questoes(request):
                 usuario=request.user,
                 questao_id=questao_id,
                 tentativa=None,
-            ).delete()
+                resposta_atual=True,
+            ).update(resposta_atual=False)
 
         else:
             alternativa_escolhida = request.POST.get("alternativa")
@@ -41,15 +42,18 @@ def questoes(request):
                 try:
                     questao = Questao.objects.get(id=questao_id)
 
-                    RespostaQuestao.objects.create(
+                    RespostaQuestao.objects.get_or_create(
                         usuario=request.user,
                         questao=questao,
                         tentativa=None,
-                        alternativa_escolhida=alternativa_escolhida,
-                        acertou=(
-                            alternativa_escolhida
-                            == questao.alternativa_correta
-                        ),
+                        resposta_atual=True,
+                        defaults={
+                            "alternativa_escolhida": alternativa_escolhida,
+                            "acertou": (
+                                alternativa_escolhida
+                                == questao.alternativa_correta
+                            ),
+                        },
                     )
 
                 except Questao.DoesNotExist:
@@ -64,6 +68,7 @@ def questoes(request):
                 usuario=request.user,
                 questao=questao,
                 tentativa=None,
+                resposta_atual=True,
             ).first()
             context = {"object": questao}
             if request.POST.get("questoes_area_estudante"):
@@ -115,6 +120,7 @@ def questoes(request):
             usuario=request.user,
             questao=questao,
             tentativa=None,
+            resposta_atual=True,
         ).first()
 
     context = {
@@ -180,6 +186,7 @@ def gerar_pdf_questoes(request):
             usuario=request.user,
             questao=questao,
             tentativa=None,
+            resposta_atual=True,
         ).first()
 
     # Filtros aplicados

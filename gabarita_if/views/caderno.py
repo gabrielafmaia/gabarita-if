@@ -32,12 +32,19 @@ def processar_blocos(post_data, caderno):
 
         questoes = Questao.objects.all()
         disciplina = post_data.get(f"blocos[{indice}][disciplina]")
-        assunto = post_data.get(f"blocos[{indice}][assunto]")
+        assuntos = [
+            assunto
+            for assunto in post_data.getlist(f"blocos[{indice}][assuntos]")
+            if assunto
+        ]
+        if not assuntos:
+            assunto = post_data.get(f"blocos[{indice}][assunto]")
+            assuntos = [assunto] if assunto else []
 
         if disciplina:
             questoes = questoes.filter(disciplina_id=disciplina)
-        if assunto:
-            questoes = questoes.filter(assunto__id=assunto)
+        if assuntos:
+            questoes = questoes.filter(assunto__id__in=assuntos)
         if caderno.dificuldade:
             questoes = questoes.filter(dificuldade__in=caderno.dificuldade)
 
@@ -49,6 +56,7 @@ def processar_blocos(post_data, caderno):
         respostas_usuario = {
             "respostas__usuario": caderno.usuario,
             "respostas__tentativa": None,
+            "respostas__resposta_atual": True,
         }
         status = caderno.status_questao
         if status == "nao_respondi":
@@ -76,15 +84,37 @@ def extrair_blocos(post_data):
         if (match := re.match(r"blocos\[(\d+)\]\[quantidade\]$", key))
     })
 
-    return [
-        {
+    blocos = []
+    for indice in indices:
+        assuntos = [
+            assunto
+            for assunto in post_data.getlist(f"blocos[{indice}][assuntos]")
+            if assunto
+        ]
+        if not assuntos:
+            assunto = post_data.get(f"blocos[{indice}][assunto]")
+            assuntos = [assunto] if assunto else []
+        blocos.append({
             "indice": indice,
             "disciplina": post_data.get(f"blocos[{indice}][disciplina]", ""),
-            "assunto": post_data.get(f"blocos[{indice}][assunto]", ""),
+            "assuntos": assuntos,
             "quantidade": int(post_data.get(f"blocos[{indice}][quantidade]", 10) or 10),
-        }
-        for indice in indices
-    ]
+        })
+    return blocos
+
+
+def normalizar_blocos(blocos):
+    blocos_normalizados = []
+    for bloco in blocos:
+        bloco_normalizado = dict(bloco)
+        assuntos = bloco_normalizado.get("assuntos")
+        if assuntos is None:
+            assuntos = bloco_normalizado.get("assunto", [])
+        if not isinstance(assuntos, (list, tuple)):
+            assuntos = [assuntos]
+        bloco_normalizado["assuntos"] = [str(assunto) for assunto in assuntos if assunto]
+        blocos_normalizados.append(bloco_normalizado)
+    return blocos_normalizados
 
 
 def salvar_blocos(post_data, caderno):
@@ -134,12 +164,16 @@ def _contexto_formulario_caderno(form, titulo_modal, is_edicao, **kwargs):
         instancia = form.instance if form.instance and form.instance.pk else None
         blocos = getattr(instancia, "blocos", None) if instancia else None
         if blocos:
-            contexto["blocos"] = blocos
+            contexto["blocos"] = normalizar_blocos(blocos)
         else:
             contexto["blocos"] = [{
                 "indice": 0,
                 "disciplina": instancia.disciplina_id if instancia else "",
-                "assunto": instancia.assunto_id if instancia and instancia.assunto_id else "",
+                "assuntos": (
+                    [str(instancia.assunto_id)]
+                    if instancia and instancia.assunto_id
+                    else []
+                ),
                 "quantidade": instancia.questoes.count() if instancia and instancia.questoes.exists() else 10,
             }]
     return contexto
@@ -380,27 +414,36 @@ def ajax_adicionar_bloco(request):
 
 @login_required
 def detalhar_caderno(request, id):
-    caderno = get_object_or_404(Caderno, id=id)
+    caderno = get_object_or_404(Caderno, id=id, usuario=request.user)
 
     if request.method == "POST":
         questao_id = request.POST.get("questao_id")
 
         if request.POST.get("refazer"):
             RespostaQuestao.objects.filter(
-                usuario=request.user, questao_id=questao_id, tentativa=None
-            ).delete()
+                usuario=request.user,
+                questao_id=questao_id,
+                tentativa=None,
+                resposta_atual=True,
+            ).update(resposta_atual=False)
         else:
             alternativa_escolhida = request.POST.get("alternativa")
 
             if questao_id and alternativa_escolhida:
                 questao = Questao.objects.get(id=questao_id)
 
-                RespostaQuestao.objects.create(
+                RespostaQuestao.objects.get_or_create(
                     usuario=request.user,
                     questao=questao,
                     tentativa=None,
-                    alternativa_escolhida=alternativa_escolhida,
-                    acertou=(alternativa_escolhida == questao.alternativa_correta),
+                    resposta_atual=True,
+                    defaults={
+                        "alternativa_escolhida": alternativa_escolhida,
+                        "acertou": (
+                            alternativa_escolhida
+                            == questao.alternativa_correta
+                        ),
+                    },
                 )
 
     filtro = QuestaoFiltro(request.GET, queryset=caderno.questoes.all(), request=request)
@@ -414,7 +457,10 @@ def detalhar_caderno(request, id):
 
     for questao in questoes_paginadas:
         questao.resposta = RespostaQuestao.objects.filter(
-            usuario=request.user, questao=questao, tentativa=None
+            usuario=request.user,
+            questao=questao,
+            tentativa=None,
+            resposta_atual=True,
         ).first()
 
     context = {

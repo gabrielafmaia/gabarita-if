@@ -1,5 +1,7 @@
+import re
+
 from django import forms
-from .models import Caderno, Fonte
+from .models import Assunto, Caderno, Fonte
 
 
 class CadernoForm(forms.ModelForm):
@@ -47,6 +49,43 @@ class CadernoForm(forms.ModelForm):
         if self.instance and self.instance.pk:
             self.fields['instituicao'].initial = self.instance.instituicao_id
             self.fields['dificuldade'].initial = self.instance.dificuldade or []
+
+    def clean(self):
+        cleaned_data = super().clean()
+        indices = {
+            int(match.group(1))
+            for key in self.data
+            if (match := re.match(r"blocos\[(\d+)\]\[quantidade\]$", key))
+        }
+
+        for indice in indices:
+            disciplina_id = self.data.get(f"blocos[{indice}][disciplina]")
+            getlist = getattr(self.data, "getlist", None)
+            assuntos = (
+                getlist(f"blocos[{indice}][assuntos]")
+                if getlist
+                else self.data.get(f"blocos[{indice}][assuntos]", [])
+            )
+            if not isinstance(assuntos, (list, tuple)):
+                assuntos = [assuntos]
+            assuntos = [assunto for assunto in assuntos if assunto]
+            if not assuntos:
+                assunto = self.data.get(f"blocos[{indice}][assunto]")
+                assuntos = [assunto] if assunto else []
+
+            if assuntos and (
+                not disciplina_id
+                or Assunto.objects.filter(
+                    pk__in=assuntos,
+                    disciplina_id=disciplina_id,
+                ).count() != len(set(assuntos))
+            ):
+                raise forms.ValidationError(
+                    f"Os assuntos do bloco {indice + 1} devem pertencer "
+                    "à disciplina selecionada."
+                )
+
+        return cleaned_data
 
 
 class ComentarioForm(forms.Form):

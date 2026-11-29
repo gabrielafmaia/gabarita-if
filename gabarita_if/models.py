@@ -198,7 +198,15 @@ class Caderno(models.Model):
 
     @property
     def questoes_resolvidas(self):
-        return (self.questoes.filter(respostas__usuario=self.usuario).distinct().count())
+        return (
+            self.questoes.filter(
+                respostas__usuario=self.usuario,
+                respostas__resposta_atual=True,
+                respostas__tentativa=None,
+            )
+            .distinct()
+            .count()
+        )
 
 class RespostaAvaliacao(models.Model):
     TEMPO_MAXIMO_SEGUNDOS = 4*60*60
@@ -261,11 +269,19 @@ class RespostaQuestao(models.Model):
     alternativa_escolhida = models.CharField(max_length=1, choices=[("A", "A"),("B", "B"),("C", "C"),("D", "D")])
     acertou = models.BooleanField()
     tentativa = models.ForeignKey(RespostaAvaliacao, on_delete=models.CASCADE, null=True, blank=True)
+    resposta_atual = models.BooleanField(default=True, verbose_name="Resposta atual")
     respondida_em = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         verbose_name = "Resposta da Questão"
         verbose_name_plural = "Respostas das Questões"
+        constraints = [
+            models.UniqueConstraint(
+                fields=("usuario", "questao"),
+                condition=models.Q(tentativa__isnull=True, resposta_atual=True),
+                name="uq_resposta_atual_usuario_questao",
+            ),
+        ]
 
     def __str__(self):
         return f"{self.usuario} - Questão {self.questao.id} ({self.alternativa_escolhida})"

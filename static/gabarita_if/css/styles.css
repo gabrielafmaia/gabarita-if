@@ -2773,6 +2773,10 @@ fieldset:disabled .btn {
   font-size: 0.875rem;
 }
 
+.input-group-sm>.ts-wrapper.has-items .ts-control, .ts-wrapper.form-control-sm.has-items .ts-control, .ts-wrapper.form-select-sm.has-items .ts-control{
+padding-bottom: 0.25rem;
+}
+
 .ts-wrapper.focus .ts-control {
   box-shadow: 0 0 0 0.2rem rgba(76, 196, 158, 0.15);
 }

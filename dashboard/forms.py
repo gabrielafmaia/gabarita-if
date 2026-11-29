@@ -102,10 +102,23 @@ class AvaliacaoForm(forms.ModelForm):
             raise forms.ValidationError("Adicione ao menos um bloco de questões.")
         for index in indices:
             disciplina = self.data.get(f"blocos[{index}][disciplina]")
-            assunto = self.data.get(f"blocos[{index}][assunto]")
+            getlist = getattr(self.data, "getlist", None)
+            assuntos = (
+                getlist(f"blocos[{index}][assuntos]")
+                if getlist
+                else self.data.get(f"blocos[{index}][assuntos]", [])
+            )
+            if not isinstance(assuntos, (list, tuple)):
+                assuntos = [assuntos]
+            assuntos = [assunto for assunto in assuntos if assunto]
+            if not assuntos:
+                assunto = self.data.get(f"blocos[{index}][assunto]")
+                assuntos = [assunto] if assunto else []
             if not disciplina:
                 raise forms.ValidationError(f"Informe uma disciplina no bloco {index + 1}.")
-            if assunto and not Assunto.objects.filter(pk=assunto, disciplina_id=disciplina).exists():
+            if assuntos and Assunto.objects.filter(
+                pk__in=assuntos, disciplina_id=disciplina
+            ).count() != len(set(assuntos)):
                 raise forms.ValidationError(f"O assunto do bloco {index + 1} não pertence à disciplina selecionada.")
             ano = self.data.get(f"blocos[{index}][ano]", "")
             if ano and (not ano.isdigit() or not 1900 <= int(ano) <= 2100):
