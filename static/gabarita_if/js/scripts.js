@@ -51,6 +51,28 @@ atualizarSidebarAtivo();
 document.body.addEventListener("htmx:pushedIntoHistory", atualizarSidebarAtivo);
 document.body.addEventListener("htmx:historyRestore", atualizarSidebarAtivo);
 
+document.addEventListener("click", function (event) {
+  const botao = event.target.closest?.(".alternativa-cortar");
+  if (!botao) return;
+
+  event.preventDefault();
+  event.stopPropagation();
+
+  const alternativa = botao.closest(".alternativa-container");
+  if (!alternativa) return;
+
+  const eliminada = alternativa.classList.toggle("alternativa-eliminada");
+  const acao = eliminada ? "Restaurar" : "Eliminar";
+  botao.setAttribute("aria-pressed", String(eliminada));
+  botao.setAttribute("aria-label", `${acao} alternativa ${botao.dataset.alternativa}`);
+  botao.title = `${acao} alternativa`;
+  const radio = alternativa.querySelector('input[type="radio"]');
+  if (radio) {
+    if (eliminada) radio.checked = false;
+    radio.disabled = eliminada;
+  }
+});
+
 document.body.addEventListener("htmx:beforeRequest", function (event) {
   const form = event.detail.elt?.closest?.("form[data-close-modal-before-navigation]");
   if (!form) return;

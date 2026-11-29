@@ -11,7 +11,7 @@
 
     {% for letra, texto in object.alternativas.items %}
     <div
-      class="alternativa-container d-flex align-items-center rounded-lg mb-3 p-3"
+      class="alternativa-container d-flex align-items-center rounded-lg mb-3"
       style="
       {% if object.resposta %}
         {% if letra == object.alternativa_correta %}
@@ -21,18 +21,31 @@
         {% endif %}
       {% endif %}
     ">
-      <div class="d-flex align-items-center gap-3 m-auto flex-grow-1">
-        <label class="fw-semibold">{{ letra }})</label>
-        <input
-          type="radio"
-          name="alternativa"
-          value="{{ letra }}"
-          class="form-check-input custom-radio"
-          required
-          {% if object.resposta %}disabled{% endif %}
-          {% if object.resposta and object.resposta.alternativa_escolhida == letra %}checked{% endif %} />
-        <span class="alternativa-text ms-2">{{ texto|safe }}</span>
-      </div>
+      <label class="alternativa-opcao d-flex align-items-center rounded-lg p-3">
+        <div class="d-flex align-items-center gap-3 m-auto flex-grow-1">
+          <span class="fw-semibold">{{ letra }})</span>
+          <input
+            type="radio"
+            name="alternativa"
+            value="{{ letra }}"
+            class="form-check-input custom-radio"
+            required
+            {% if object.resposta %}disabled{% endif %}
+            {% if object.resposta and object.resposta.alternativa_escolhida == letra %}checked{% endif %} />
+          <span class="alternativa-text ms-2">{{ texto|safe }}</span>
+        </div>
+      </label>
+      {% if not object.resposta %}
+      <button
+        type="button"
+        class="alternativa-cortar"
+        data-alternativa="{{ letra }}"
+        aria-label="Eliminar alternativa {{ letra }}"
+        aria-pressed="false"
+        title="Eliminar alternativa">
+        <i class="fa-solid fa-scissors" aria-hidden="true"></i>
+      </button>
+      {% endif %}
     </div>
     {% endfor %}
   </form>
