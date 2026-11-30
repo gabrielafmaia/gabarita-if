@@ -152,6 +152,30 @@ def _opcoes_formulario_caderno():
     }
 
 
+def _blocos_das_questoes_associadas(caderno):
+    """Agrupa as questões atuais do caderno por disciplina e assunto."""
+    quantidades = {}
+    questoes = caderno.questoes.select_related("disciplina").prefetch_related("assunto")
+
+    for questao in questoes:
+        assuntos = list(questao.assunto.all()) or [None]
+        for assunto in assuntos:
+            chave = (questao.disciplina_id, assunto.id if assunto else None)
+            quantidades[chave] = quantidades.get(chave, 0) + 1
+
+    return [
+        {
+            "indice": indice,
+            "disciplina": str(disciplina_id),
+            "assuntos": [str(assunto_id)] if assunto_id else [],
+            "quantidade": quantidade,
+        }
+        for indice, ((disciplina_id, assunto_id), quantidade) in enumerate(
+            sorted(quantidades.items(), key=lambda item: (item[0][0], item[0][1] or 0))
+        )
+    ]
+
+
 def _contexto_formulario_caderno(form, titulo_modal, is_edicao, **kwargs):
     contexto = {
         "form": form,
@@ -163,7 +187,15 @@ def _contexto_formulario_caderno(form, titulo_modal, is_edicao, **kwargs):
     if "blocos" not in contexto:
         instancia = form.instance if form.instance and form.instance.pk else None
         blocos = getattr(instancia, "blocos", None) if instancia else None
-        if blocos:
+        if is_edicao and instancia:
+            blocos = _blocos_das_questoes_associadas(instancia)
+            contexto["blocos"] = blocos or [{
+                "indice": 0,
+                "disciplina": "",
+                "assuntos": [],
+                "quantidade": 0,
+            }]
+        elif blocos:
             contexto["blocos"] = normalizar_blocos(blocos)
         else:
             contexto["blocos"] = [{
@@ -511,6 +543,7 @@ def ajax_editar_caderno(request, id):
         is_edicao=True,
         partial_form="gabarita_if/partials/_form_caderno.html",
         url_criar="gabarita_if:ajax-editar-caderno",
+        **({"blocos": extrair_blocos(post_data)} if request.method == "POST" else {}),
     )
 
     if request.method == "POST":
