@@ -59,13 +59,12 @@
           <li class="nav-item dropdown">
             <a id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
               {% if request.user.avatar %}
-              <img src="{{ request.user.avatar.url }}" alt="Avatar de {{ user.username }}" class="user-image" />
+              <img src="{{ request.user.avatar.url }}" alt="Avatar de {{ user.first_name }}" class="user-image" />
               {% else %}
               <img src="{% static 'assets/img/avatar.png' %}" alt="Avatar padrão" class="user-image" />
               {% endif %}
             </a>
             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-              <li><h6 class="dropdown-header">Olá, {{ user.username }}!</h6></li>
               <li><a class="dropdown-item" href="{% url 'usuarios:perfil' %}">Perfil</a></li>
               <li><a class="dropdown-item" href="{% url 'password_change' %}" hx-boost="false">Alterar Senha</a></li>
               <li><a class="dropdown-item" href="{% url 'website:index' %}" hx-boost="false">Página inicial</a></li>

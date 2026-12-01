@@ -5,13 +5,21 @@ from .models import Usuario
 class CadastroForm(UserCreationForm):
     class Meta:
         model = Usuario
-        fields = ["username", "email"]
+        fields = ["email"]
+
+    def save(self, commit=True):
+        usuario = super().save(commit=False)
+        usuario.username = self.cleaned_data["email"]
+        if commit:
+            usuario.save()
+            self.save_m2m()
+        return usuario
 
 
 class UsuarioCreationForm(UserCreationForm):
     class Meta:
         model = Usuario
-        fields = ["username", "first_name", "last_name", "email", "avatar"]
+        fields = ["first_name", "last_name", "email", "avatar"]
 
 
 class UsuarioChangeForm(UserChangeForm):
@@ -19,4 +27,4 @@ class UsuarioChangeForm(UserChangeForm):
     
     class Meta:
         model = Usuario
-        fields = ["username", "first_name", "last_name", "email", "avatar"]
+        fields = ["first_name", "last_name", "email", "avatar"]

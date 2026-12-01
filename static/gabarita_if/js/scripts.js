@@ -47,6 +47,50 @@ function atualizarSidebarAtivo() {
   }
 }
 
+function inicializarAlternadoresDeSenha(container) {
+  if (!container) return;
+
+  const campos = [];
+  if (container.matches?.('#registration input[type="password"]')) {
+    campos.push(container);
+  }
+  container
+    .querySelectorAll?.('#registration input[type="password"]')
+    .forEach((campo) => campos.push(campo));
+
+  campos.forEach((campo) => {
+    if (campo.dataset.passwordToggleInitialized) return;
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "password-input-wrapper";
+    campo.parentNode.insertBefore(wrapper, campo);
+    wrapper.append(campo);
+
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "password-visibility-toggle";
+    botao.setAttribute("aria-label", "Mostrar senha");
+    botao.setAttribute("aria-pressed", "false");
+
+    const icone = document.createElement("i");
+    icone.className = "fa-solid fa-eye";
+    icone.setAttribute("aria-hidden", "true");
+    botao.append(icone);
+    wrapper.append(botao);
+
+    botao.addEventListener("click", () => {
+      const mostrarSenha = campo.type === "password";
+      campo.type = mostrarSenha ? "text" : "password";
+      icone.classList.toggle("fa-eye", !mostrarSenha);
+      icone.classList.toggle("fa-eye-slash", mostrarSenha);
+      botao.setAttribute("aria-label", mostrarSenha ? "Ocultar senha" : "Mostrar senha");
+      botao.setAttribute("aria-pressed", String(mostrarSenha));
+    });
+
+    campo.dataset.passwordToggleInitialized = "true";
+  });
+}
+
 atualizarSidebarAtivo();
 document.body.addEventListener("htmx:pushedIntoHistory", atualizarSidebarAtivo);
 document.body.addEventListener("htmx:historyRestore", atualizarSidebarAtivo);
@@ -177,6 +221,7 @@ crudModalElement?.addEventListener("hidden.bs.modal", function () {
 });
 
 window.addEventListener("DOMContentLoaded", () => {
+  inicializarAlternadoresDeSenha(document);
   inicializarTinyMCE(document);
   inicializarEstudoSemanal(document);
   inicializarGraficosDesempenho(document);
@@ -737,7 +782,7 @@ function desenharEstudoSemanal(state) {
     datasets: [
       {
         type: "bar",
-        label: "Questões resolvidas",
+        label: "Questões respondidas",
         data: dias.map((dia) => dia.total),
         yAxisID: "yQuestions",
         backgroundColor: "#4cc49e",
@@ -803,17 +848,9 @@ function desenharEstudoSemanal(state) {
                   ? "—"
                   : `${dia.percentage.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`;
               if (context.dataset.type === "line") {
-                return [
-                  `Percentual de acertos: ${percentual}`,
-                  `Questões resolvidas: ${dia.total}`,
-                  `Acertos: ${dia.correct}`,
-                ];
+                return `Percentual de acertos: ${percentual}`;
               }
-              return [
-                `Questões resolvidas: ${dia.total}`,
-                `Acertos: ${dia.correct}`,
-                `Percentual de acertos: ${percentual}`,
-              ];
+              return `Questões respondidas: ${dia.total}`;
             },
           },
         },

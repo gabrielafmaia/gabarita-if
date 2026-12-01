@@ -223,7 +223,7 @@ def _context_cadernos(request):
     return {
         "titulo_pagina": "Cadernos",
         "cadernos_area_estudante": True,
-        "subtitulo_pagina": "Aqui você pode cadastrar seus cadernos.",
+        "subtitulo_pagina": "Aqui você pode cadastrar seus cadernos. Eles te ajudam a revisar questões e organizar seu estudo.",
         "nome": "caderno",
         "url_criar": "gabarita_if:ajax-criar-caderno",
         "partial": "gabarita_if/partials/_card_caderno.html",

@@ -53,7 +53,7 @@
           </div>
         </div>
 
-        <div class="mb-2">
+        <div>
         <label class="form-label text-muted mb-2">Apenas questões que</label>
         <div class="d-flex flex-wrap gap-2 pill-group">
           <input type="radio" class="btn-check" name="status_questao" id="status_todas" value="todas" {% if form.status_questao.value == 'todas' %}checked{% endif %} />
@@ -71,15 +71,8 @@
           <input type="radio" class="btn-check" name="status_questao" id="status_errei" value="errei" {% if form.status_questao.value == 'errei' %}checked{% endif %} />
           <label class="btn btn-sm btn-outline-secondary rounded-pill px-3 py-1" for="status_errei">Errei</label>
         </div>
-      </div>
 
-
-      <div class="mb-0">
-        <label class="form-label text-muted mb-2">Fonte</label>
-        <div class="row g-2 mb-2">
-          <div class="col-md-6">{{ form.fonte }}</div>
-        </div>
-        <div class="mt-2">
+        <div class="my-2">
           <label class="form-label text-muted mb-1">Dificuldade</label>
           <div class="d-flex gap-2 pill-group w-50">
             <input type="checkbox" class="btn-check" name="dificuldade" id="dificuldade_facil" value="Fácil" {% if 'Fácil' in form.dificuldade.value %}checked{% endif %} />
@@ -92,7 +85,11 @@
             <label class="btn btn-sm btn-outline-secondary flex-fill rounded-pill py-1" for="dificuldade_dificil">Difícil</label>
           </div>
         </div>
-      </div>
+
+        <label class="form-label text-muted mb-2">Fonte</label>
+        <div class="row g-2 mb-2">
+          <div class="col-md-6">{{ form.fonte }}</div>
+        </div>
       </section>
 
       <section class="caderno-section">

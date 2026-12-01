@@ -1,7 +1,12 @@
 {% extends "registration/base.html" %} {% load static crispy_forms_filters %} {% block content %}
 <div class="auth-shell auth-login-shell d-lg-flex">
-  <div class="auth-brand-pane order-1 order-md-2">
+  <div class="auth-brand-pane order-1 order-md-2 d-flex flex-column">
     <div class="auth-brand-content">
+      <div class="auth-back mb-4">
+        <a href="{% url 'website:index' %}" class="text-decoration-none">
+          <i class="fa-solid fa-arrow-left me-1 small" aria-hidden="true"></i> Voltar
+        </a>
+      </div>
       <span class="auth-kicker">Sua preparação começa aqui</span>
       <img src="{% static 'assets/img/logo_blue.svg' %}" alt="Gabarita IF" class="auth-logo" />
       <p>Estude com foco, acompanhe seu desempenho e chegue mais preparado para a prova.</p>
@@ -11,16 +16,10 @@
     <div class="container">
       <div class="row align-items-center justify-content-center">
         <div class="col auth-form-column">
-          <div class="auth-back mb-4">
-            <a href="{% url 'website:index' %}" class="back-link text-decoration-none">
-              <i class="fa-solid fa-arrow-left" style="margin-right: 3px" aria-hidden="true"></i> Voltar
-            </a>
-          </div>
           <div class="auth-card">
             <div class="text-center">
-              <span class="auth-eyebrow">Bem-vindo de volta</span>
               <h1>Entrar</h1>
-              <p class="auth-subtitle mb-4">Acesse sua conta no Gabarita IF.</p>
+              <p class="auth-subtitle mb-4 small">Acesse sua conta no Gabarita IF.</p>
             </div>
             <form method="POST">
               {% csrf_token %} {{ form|crispy }}

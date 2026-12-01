@@ -1188,29 +1188,7 @@ th {
   align-items: center;
   justify-content: center;
   padding: 3rem;
-  background: linear-gradient(145deg, var(--bs-gray-100) 0%, var(--bs-gray-200) 100%);
-}
-
-.auth-brand-pane::before,
-.auth-brand-pane::after {
-  position: absolute;
-  content: "";
-  border-radius: 50%;
-  border: 1px solid rgba(76, 196, 158, 0.25);
-}
-
-.auth-brand-pane::before {
-  width: 28rem;
-  height: 28rem;
-  top: -9rem;
-  left: -8rem;
-}
-
-.auth-brand-pane::after {
-  width: 18rem;
-  height: 18rem;
-  right: -5rem;
-  bottom: -4rem;
+  background: var(--bs-white);
 }
 
 .auth-brand-content {
@@ -1248,8 +1226,7 @@ th {
   display: flex;
   align-items: center;
   min-height: 0;
-  overflow-y: auto;
-  background: linear-gradient(135deg, var(--secondary-dark), var(--secondary-color));
+  background: var(--bs-gray-100);
 }
 
 .auth-login-shell .auth-content {
@@ -1265,26 +1242,16 @@ th {
 
 .auth-form-column {
   width: 100%;
-  max-width: 33rem;
+  max-width: 35rem;
   margin: 0 auto;
   padding: 2rem;
-}
-
-.auth-back a {
-  color: rgba(255, 255, 255, 0.8) !important;
-  font-size: 0.9rem;
-  text-decoration: none !important;
-}
-
-.auth-back a:hover {
-  color: var(--bs-white) !important;
 }
 
 .auth-card {
   padding: clamp(2rem, 5vw, 3.25rem);
   border-radius: 1.25rem;
   background: var(--bs-white);
-  box-shadow: 0 1.5rem 4rem rgba(25, 23, 55, 0.22);
+  border: 2px solid var(--bs-gray-300);
 }
 
 #registration .auth-card h1 {
@@ -1313,8 +1280,9 @@ th {
 }
 
 #registration .auth-card .form-control:focus {
-  border-color: var(--primary-color) !important;
-  box-shadow: 0 0 0 0.2rem rgba(76, 196, 158, 0.16);
+  outline: 0;
+  box-shadow: 0 0 0 0.1rem rgba(76, 196, 158, 0.15);
+  background-color: var(--bs-white);
 }
 
 #registration .auth-card .btn-primary {
@@ -1322,13 +1290,8 @@ th {
   border: 0;
   border-radius: 0.65rem;
   background: var(--primary-color);
-  font-weight: 700;
+  font-weight: 500;
 }
-
-/* #registration .auth-card .btn-primary:hover {
-  background: var(--primary-color) !important;
-  border-bottom: 7px solid var(--primary-dark);
-} */
 
 #registration .auth-card .register {
   color: #718087;
@@ -1435,27 +1398,6 @@ th {
 
 #registration .card {
   border: 0 !important;
-}
-
-#registration .form-control:active,
-#registration .form-control:focus,
-#registration .form-control:active,
-#registration .form-control:focus {
-  outline: 0;
-  -webkit-box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
-  box-shadow: 0 0px 5px 0 rgba(0, 0, 0, 0.1);
-  border-color: var(--primary-emphasis);
-  border: 2px solid var(--primary-color) !important;
-  transition: none;
-}
-
-#registration .form-control,
-#registration .form-control {
-  border: 2px solid var(--bs-white) !important;
-  -webkit-box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
-  border-radius: 4px;
-  background: var(--primary-emphasis) !important;
 }
 
 .bg {
@@ -1979,12 +1921,6 @@ body {
 .sb-sidenav .sb-sidenav-footer {
   padding: 0.75rem;
   flex-shrink: 0;
-}
-
-.back-link {
-  color: var(--bs-gray-500) !important;
-  text-decoration: none;
-  font-size: 14px;
 }
 
 @media (min-width: 768px) {
@@ -3107,4 +3043,47 @@ padding-bottom: 0.25rem;
 }
 .text-danger {
   color: var(--danger-color) !important;
+}
+
+.auth-back a {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.85rem;
+  padding: 0.32rem 0.7rem;
+  border: 1px solid var(--primary-color);
+  border-radius: 999px;
+  background: var(--primary-emphasis);
+  color: var(--bs-body-color);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+#registration .password-input-wrapper {
+  position: relative;
+}
+
+#registration .password-input-wrapper .form-control {
+  padding-right: 3rem;
+}
+
+#registration .password-visibility-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bs-gray-600);
+}
+
+#registration .password-visibility-toggle:hover,
+#registration .password-visibility-toggle:focus-visible {
+  background: var(--primary-emphasis);
+  color: var(--primary-darkest);
 }
