@@ -178,6 +178,8 @@ crudModalElement?.addEventListener("hidden.bs.modal", function () {
 
 window.addEventListener("DOMContentLoaded", () => {
   inicializarTinyMCE(document);
+  inicializarEstudoSemanal(document);
+  inicializarGraficosDesempenho(document);
 
   const sidebarToggle = document.body.querySelector("#sidebarToggle");
   if (sidebarToggle) {
@@ -197,6 +199,18 @@ document.body.addEventListener("htmx:load", function (event) {
   inicializarAssuntosDosBlocos(event.detail.elt);
   inicializarFiltrosDeAssunto(event.detail.elt);
   inicializarTomSelect(event.detail.elt);
+  inicializarEstudoSemanal(event.detail.elt);
+  inicializarGraficosDesempenho(event.detail.elt);
+});
+
+document.body.addEventListener("htmx:historyRestore", function () {
+  inicializarEstudoSemanal(document);
+  inicializarGraficosDesempenho(document);
+});
+
+document.body.addEventListener("htmx:beforeSwap", function (event) {
+  destruirEstudoSemanal(event.detail.target);
+  destruirGraficosDesempenho(event.detail.target);
 });
 
 document.body.addEventListener("htmx:beforeCleanupElement", function (event) {
@@ -638,4 +652,511 @@ function atualizarResumoCaderno() {
 
   if (totalEl) totalEl.textContent = total;
   if (blocosEl) blocosEl.textContent = blocos.length + " Bloco(s)";
+}
+
+function carregarChartJS() {
+  if (window.Chart) return Promise.resolve();
+  if (window.gabaritaChartJsPromise) return window.gabaritaChartJsPromise;
+
+  window.gabaritaChartJsPromise = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js";
+    script.onload = () => {
+      if (window.Chart) {
+        resolve();
+      } else {
+        window.gabaritaChartJsPromise = null;
+        reject(new Error("Chart.js indisponível."));
+      }
+    };
+    script.onerror = () => {
+      window.gabaritaChartJsPromise = null;
+      script.remove();
+      reject(new Error("Não foi possível carregar o Chart.js."));
+    };
+    document.head.appendChild(script);
+  });
+
+  return window.gabaritaChartJsPromise;
+}
+
+function dataNoInicioDaSemana(dataISO) {
+  const data = new Date(`${dataISO}T00:00:00Z`);
+  const deslocamento = (data.getUTCDay() + 6) % 7;
+  data.setUTCDate(data.getUTCDate() - deslocamento);
+  return data.toISOString().slice(0, 10);
+}
+
+function adicionarDias(dataISO, quantidade) {
+  const data = new Date(`${dataISO}T00:00:00Z`);
+  data.setUTCDate(data.getUTCDate() + quantidade);
+  return data.toISOString().slice(0, 10);
+}
+
+function rotuloData(dataISO, comAno = false) {
+  const [ano, mes, dia] = dataISO.split("-");
+  return comAno ? `${dia}/${mes}/${ano}` : `${dia}/${mes}`;
+}
+
+function atualizarNavegacaoEstudoSemanal(state) {
+  state.botaoAnterior.disabled =
+    state.carregando || state.semanaAtual <= state.primeiraSemana;
+  state.botaoProxima.disabled =
+    state.carregando || state.semanaAtual >= state.semanaCorrente;
+}
+
+function dadosDaSemanaEstudoSemanal(state, inicioSemana) {
+  const diasDaSemana = ["SEG", "TER", "QUA", "QUI", "SEX", "SÁB", "DOM"];
+  return diasDaSemana.map((rotulo, indice) => {
+    const data = adicionarDias(inicioSemana, indice);
+    const resposta = state.respostasPorData.get(data);
+    const total = resposta?.total || 0;
+    const acertos = resposta?.correct || 0;
+    return {
+      date: data,
+      date_label: resposta?.date_label || rotuloData(data, true),
+      label: rotulo,
+      total,
+      correct: acertos,
+      percentage: total ? Math.round((acertos / total) * 1000) / 10 : null,
+    };
+  });
+}
+
+function desenharEstudoSemanal(state) {
+  const dias = dadosDaSemanaEstudoSemanal(state, state.semanaAtual);
+  const canvas = state.root.querySelector("[data-weekly-chart]");
+  state.dias = dias;
+  state.root.querySelector("[data-week-label]").textContent =
+    `${rotuloData(dias[0].date)} ~ ${rotuloData(dias[6].date)}`;
+  state.root.querySelector("[data-weekly-empty]").hidden =
+    dias.some((dia) => dia.total > 0);
+
+  const dados = {
+    labels: dias.map((dia) => dia.label),
+    datasets: [
+      {
+        type: "bar",
+        label: "Questões resolvidas",
+        data: dias.map((dia) => dia.total),
+        yAxisID: "yQuestions",
+        backgroundColor: "#4cc49e",
+        borderColor: "#4cc49e",
+        borderWidth: 1,
+        borderRadius: 5,
+        maxBarThickness: 34,
+        order: 2,
+      },
+      {
+        type: "line",
+        label: "Percentual de acertos",
+        data: dias.map((dia) => dia.percentage),
+        yAxisID: "yPercent",
+        borderColor: "#423f75",
+        backgroundColor: "#423f75",
+        pointBackgroundColor: "#423f75",
+        pointBorderColor: "#ffffff",
+        pointBorderWidth: 2,
+        pointRadius: 4,
+        pointHoverRadius: 6,
+        pointHitRadius: 10,
+        tension: 0.25,
+        spanGaps: false,
+        order: 1,
+      },
+    ],
+  };
+
+  if (!window.Chart) return;
+
+  if (state.chart) {
+    state.chart.data = dados;
+    state.chart.update();
+    return;
+  }
+
+  const chartExistente = window.Chart.getChart(canvas);
+  if (chartExistente) chartExistente.destroy();
+
+  state.chart = new window.Chart(canvas, {
+    type: "bar",
+    data: dados,
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: "nearest", intersect: true },
+      plugins: {
+        legend: {
+          position: "bottom",
+          align: "center",
+          labels: { usePointStyle: true, boxWidth: 8 },
+        },
+        tooltip: {
+          callbacks: {
+            title(items) {
+              return state.dias[items[0].dataIndex].date_label;
+            },
+            label(context) {
+              const dia = state.dias[context.dataIndex];
+              const percentual =
+                dia.percentage === null
+                  ? "—"
+                  : `${dia.percentage.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}%`;
+              if (context.dataset.type === "line") {
+                return [
+                  `Percentual de acertos: ${percentual}`,
+                  `Questões resolvidas: ${dia.total}`,
+                  `Acertos: ${dia.correct}`,
+                ];
+              }
+              return [
+                `Questões resolvidas: ${dia.total}`,
+                `Acertos: ${dia.correct}`,
+                `Percentual de acertos: ${percentual}`,
+              ];
+            },
+          },
+        },
+      },
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: { color: "#6c757d" },
+        },
+        yQuestions: {
+          type: "linear",
+          position: "left",
+          beginAtZero: true,
+          ticks: { precision: 0, color: "#6c757d" },
+          title: { display: true, text: "Questões" },
+          grid: { color: "rgba(108, 117, 125, 0.18)", borderDash: [3, 4] },
+        },
+        yPercent: {
+          type: "linear",
+          position: "right",
+          min: 0,
+          max: 100,
+          ticks: {
+            color: "#423f75",
+            callback(value) {
+              return `${value}%`;
+            },
+          },
+          title: { display: true, text: "Acertos", color: "#423f75" },
+          grid: { drawOnChartArea: false },
+        },
+      },
+    },
+  });
+}
+
+function atualizarEstudoSemanal(state) {
+  state.carregando = true;
+  state.root.setAttribute("aria-busy", "true");
+  state.erro.hidden = true;
+  atualizarNavegacaoEstudoSemanal(state);
+  desenharEstudoSemanal(state);
+
+  carregarChartJS()
+    .then(() => {
+      if (state.destruido) return;
+      if (!state.chart) desenharEstudoSemanal(state);
+    })
+    .catch((erro) => {
+      if (!state.destruido) {
+        state.erro.textContent = erro.message;
+        state.erro.hidden = false;
+      }
+    })
+    .finally(() => {
+      if (state.destruido) return;
+      state.carregando = false;
+      state.root.setAttribute("aria-busy", "false");
+      atualizarNavegacaoEstudoSemanal(state);
+    });
+}
+
+function inicializarEstudoSemanal(elemento) {
+  if (!elemento) return;
+  const cartoes = [];
+  if (elemento.matches?.("[data-weekly-study]")) cartoes.push(elemento);
+  elemento.querySelectorAll?.("[data-weekly-study]").forEach((cartao) => cartoes.push(cartao));
+
+  cartoes.forEach((root) => {
+    if (root.__estudoSemanal) return;
+
+    const dados = document.getElementById("dados-estudo-semanal");
+    const respostas = dados ? JSON.parse(dados.textContent) : [];
+    const semanaCorrente = root.dataset.currentWeek;
+    const primeiraSemana = respostas.length
+      ? dataNoInicioDaSemana(respostas[0].date)
+      : semanaCorrente;
+    const state = {
+      root,
+      chart: null,
+      dias: [],
+      semanaAtual: semanaCorrente,
+      semanaCorrente,
+      primeiraSemana,
+      respostasPorData: new Map(respostas.map((resposta) => [resposta.date, resposta])),
+      carregando: false,
+      destruido: false,
+      botaoAnterior: root.querySelector("[data-week-previous]"),
+      botaoProxima: root.querySelector("[data-week-next]"),
+      erro: root.querySelector("[data-weekly-error]"),
+    };
+    root.__estudoSemanal = state;
+    state.botaoAnterior.addEventListener("click", () => {
+      if (state.semanaAtual <= state.primeiraSemana) return;
+      state.semanaAtual = adicionarDias(state.semanaAtual, -7);
+      atualizarEstudoSemanal(state);
+    });
+    state.botaoProxima.addEventListener("click", () => {
+      if (state.semanaAtual >= state.semanaCorrente) return;
+      state.semanaAtual = adicionarDias(state.semanaAtual, 7);
+      atualizarEstudoSemanal(state);
+    });
+    atualizarEstudoSemanal(state);
+  });
+}
+
+function destruirEstudoSemanal(elemento) {
+  if (!elemento) return;
+  const cartoes = [];
+  if (elemento.matches?.("[data-weekly-study]")) cartoes.push(elemento);
+  elemento.querySelectorAll?.("[data-weekly-study]").forEach((cartao) => cartoes.push(cartao));
+  cartoes.forEach((root) => {
+    const state = root.__estudoSemanal;
+    if (!state) return;
+    state.destruido = true;
+    if (state.chart) state.chart.destroy();
+    delete root.__estudoSemanal;
+  });
+}
+
+function lerDadosGrafico(id) {
+  const elemento = document.getElementById(id);
+  return elemento ? JSON.parse(elemento.textContent) : [];
+}
+
+function iniciarGraficoDesempenho(canvas, config) {
+  const graficoExistente = window.Chart.getChart(canvas);
+  if (graficoExistente) graficoExistente.destroy();
+  new window.Chart(canvas, config);
+}
+
+function configurarGraficosDesempenho() {
+  const acertosErros = lerDadosGrafico("dados-acertos-erros");
+  const total = acertosErros.reduce((soma, valor) => soma + valor, 0);
+  const acertosErrosCanvas = document.getElementById("acertosErrosChart");
+  if (acertosErrosCanvas?.__gabaritaChartPending) {
+    iniciarGraficoDesempenho(acertosErrosCanvas, {
+      type: "doughnut",
+      data: {
+        labels: ["Acertos", "Erros"],
+        datasets: [
+          {
+            data: acertosErros,
+            backgroundColor: ["#4cc49e", "#ff7a71"],
+            borderColor: ["#4cc49e", "#ff7a71"],
+            borderWidth: 1,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: "bottom" },
+          tooltip: {
+            callbacks: {
+              label(context) {
+                const valor = context.raw || 0;
+                const percentual = total ? Math.round((valor / total) * 100) : 0;
+                return `${context.label || ""}: ${valor} (${percentual}%)`;
+              },
+            },
+          },
+        },
+        cutout: "60%",
+      },
+    });
+    acertosErrosCanvas.__gabaritaChartPending = false;
+  }
+
+  const avaliacoes = lerDadosGrafico("dados-avaliacoes");
+  const avaliacoesCanvas = document.getElementById("desempenhoAvaliacoesChart");
+  if (avaliacoes.length && avaliacoesCanvas?.__gabaritaChartPending) {
+    iniciarGraficoDesempenho(avaliacoesCanvas, {
+      type: "line",
+      data: {
+        labels: avaliacoes.map((avaliacao) => avaliacao.data),
+        datasets: [
+          {
+            label: "Percentual de acertos",
+            data: avaliacoes.map((avaliacao) => avaliacao.percentual),
+            borderColor: "#4cc49e",
+            backgroundColor: "#4cc49e",
+            pointBackgroundColor: "#4cc49e",
+            pointBorderColor: "#4cc49e",
+            pointRadius: 5,
+            pointHoverRadius: 7,
+            pointHitRadius: 10,
+            tension: 0.25,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          tooltip: {
+            callbacks: {
+              title(items) {
+                const avaliacao = avaliacoes[items[0].dataIndex];
+                return `${avaliacao.titulo} ${avaliacao.ano}`;
+              },
+              label(context) {
+                const avaliacao = avaliacoes[context.dataIndex];
+                return [
+                  `Percentual de acertos: ${avaliacao.percentual}%`,
+                  `Número de acertos: ${avaliacao.acertos}`,
+                ];
+              },
+            },
+          },
+        },
+        scales: {
+          y: {
+            min: 0,
+            max: 100,
+            title: { display: true, text: "Percentual de acertos" },
+            ticks: {
+              callback(value) {
+                return `${value}%`;
+              },
+            },
+          },
+          x: {
+            title: { display: true, text: "Data da avaliação" },
+          },
+        },
+        onClick(event, elements, chart) {
+          if (!elements.length) {
+            chart.setActiveElements([]);
+            chart.tooltip.setActiveElements([], { x: event.x, y: event.y });
+            chart.update();
+            return;
+          }
+
+          const { datasetIndex, index } = elements[0];
+          const elementoAtivo = { datasetIndex, index };
+          const ponto = chart.getDatasetMeta(datasetIndex).data[index];
+          chart.setActiveElements([elementoAtivo]);
+          chart.tooltip.setActiveElements([elementoAtivo], ponto.getCenterPoint());
+          chart.update();
+        },
+      },
+    });
+    avaliacoesCanvas.__gabaritaChartPending = false;
+  }
+
+  const questoesPorDia = lerDadosGrafico("dados-questoes-dia");
+  const questoesPorDiaCanvas = document.getElementById("questoesPorDiaChart");
+  if (questoesPorDia.length && questoesPorDiaCanvas?.__gabaritaChartPending) {
+    iniciarGraficoDesempenho(questoesPorDiaCanvas, {
+      type: "bar",
+      data: {
+        labels: questoesPorDia.map((dia) => dia.rotulo),
+        datasets: [
+          {
+            label: "Questões realizadas",
+            data: questoesPorDia.map((dia) => dia.total),
+            backgroundColor: "#4cc49e",
+            borderColor: "#4cc49e",
+            borderWidth: 1,
+            borderRadius: 5,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              title(items) {
+                return questoesPorDia[items[0].dataIndex].rotulo;
+              },
+              label(context) {
+                return `Questões: ${context.raw}`;
+              },
+            },
+          },
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: { precision: 0 },
+            title: { display: true, text: "Questões realizadas" },
+          },
+        },
+      },
+    });
+    questoesPorDiaCanvas.__gabaritaChartPending = false;
+  }
+}
+
+function inicializarGraficosDesempenho(elemento) {
+  if (!elemento) return;
+  const seletor =
+    "#acertosErrosChart, #desempenhoAvaliacoesChart, #questoesPorDiaChart";
+  const canvases = [];
+  if (elemento.matches?.(seletor)) canvases.push(elemento);
+  elemento.querySelectorAll?.(seletor).forEach((canvas) => canvases.push(canvas));
+  const novosCanvases = canvases.filter(
+    (canvas) =>
+      !canvas.__gabaritaChartPending &&
+      !(window.Chart && window.Chart.getChart(canvas))
+  );
+  if (!novosCanvases.length) return;
+
+  novosCanvases.forEach((canvas) => {
+    canvas.__gabaritaChartPending = true;
+  });
+  carregarChartJS()
+    .then(() => {
+      if (!novosCanvases.some((canvas) => canvas.isConnected)) return;
+      configurarGraficosDesempenho();
+      const erro = document.querySelector("[data-desempenho-chart-error]");
+      if (erro) erro.hidden = true;
+    })
+    .catch((erro) => {
+      novosCanvases.forEach((canvas) => {
+        canvas.__gabaritaChartPending = false;
+      });
+      const mensagem = document.querySelector("[data-desempenho-chart-error]");
+      if (mensagem) {
+        mensagem.textContent = "Não foi possível carregar os gráficos de desempenho.";
+        mensagem.hidden = false;
+      }
+      console.error(erro);
+    });
+}
+
+function destruirGraficosDesempenho(elemento) {
+  if (!elemento) return;
+  const seletor =
+    "#acertosErrosChart, #desempenhoAvaliacoesChart, #questoesPorDiaChart";
+  const canvases = [];
+  if (elemento.matches?.(seletor)) canvases.push(elemento);
+  elemento.querySelectorAll?.(seletor).forEach((canvas) => canvases.push(canvas));
+  canvases.forEach((canvas) => {
+    if (window.Chart) {
+      const grafico = window.Chart.getChart(canvas);
+      if (grafico) grafico.destroy();
+    }
+    canvas.__gabaritaChartPending = false;
+  });
 }

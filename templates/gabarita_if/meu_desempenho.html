@@ -1,4 +1,4 @@
-{% extends "base.html" %} {% load static %} {% block content %}
+{% extends "base.html" %} {% block content %}
 <header>
   <div class="m-auto" style="max-width: 80rem">
     <nav aria-label="breadcrumb">
@@ -42,7 +42,10 @@
         <div class="card h-100">
           <div class="card-body">
             <div class="card-title">Acertos x erros</div>
-            <canvas id="acertosErrosChart"></canvas>
+            <div class="desempenho-chart-container" style="height: 280px">
+              <canvas id="acertosErrosChart"></canvas>
+            </div>
+            <p class="text-danger small mt-2 mb-0" data-desempenho-chart-error role="alert" hidden></p>
             <div class="mt-3">
               <p class="mb-1 text-center small">
                 <span class="fw-semibold">{{ respondidas }} questões respondidas</span>
@@ -53,6 +56,23 @@
       </div>
       <!-- Tabela de desempenho por assunto -->
       <div class="col-lg-8 mb-4">
+        
+        <div class="card h-100">
+          <div class="card-body">
+            <h2 class="card-title h5">Desempenho por avaliação</h2>
+            {% if dados_avaliacoes %}
+            <div class="desempenho-chart-container" style="height: 340px">
+              <canvas id="desempenhoAvaliacoesChart"></canvas>
+            </div>
+            {% else %}
+            <p class="text-muted mb-0">Você ainda não concluiu avaliações com questões respondidas.</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12 mb-4">
         <div class="card">
           <div class="card-body">
             <div class="card-title">Percentual de acertos por assunto</div>
@@ -101,53 +121,25 @@
           </div>
         </div>
       </div>
+      <div class="col-12">
+        <div class="card h-100">
+          <div class="card-body">
+            <h2 class="card-title h5">Questões realizadas por dia</h2>
+            {% if dados_questoes_dia %}
+            <div class="desempenho-chart-container" style="height: 340px">
+              <canvas id="questoesPorDiaChart"></canvas>
+            </div>
+            {% else %}
+            <p class="text-muted mb-0">Seu histórico ainda não contém questões respondidas.</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 {% endblock %} {% block scripts %}
-<!-- Chart.js -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script>
-  (() => {
-    const ctx = document.getElementById("acertosErrosChart").getContext("2d");
-    new Chart(ctx, {
-      type: 'doughnut',
-      data: {
-          labels: ['Acertos', 'Erros'],
-          datasets: [{
-              data: [{{ total_acertos }}, {{ total_erros }}],
-              backgroundColor: [
-                  '#4cc49e',
-                  '#ff7a71'
-              ],
-              borderColor: [
-                  '#4cc49e',
-                  '#ff7a71'
-              ],
-              borderWidth: 1
-          }]
-      },
-      options: {
-          responsive: true,
-          plugins: {
-              legend: {
-                  position: 'bottom',
-              },
-              tooltip: {
-                  callbacks: {
-                      label: function(context) {
-                          const label = context.label || '';
-                          const value = context.raw || 0;
-                          const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                          const percentage = Math.round((value / total) * 100);
-                          return `${label}: ${value} (${percentage}%)`;
-                      }
-                  }
-              }
-          },
-          cutout: '60%'
-      }
-    });
-  })();
-</script>
+{{ dados_acertos_erros|json_script:"dados-acertos-erros" }}
+{{ dados_avaliacoes|json_script:"dados-avaliacoes" }}
+{{ dados_questoes_dia|json_script:"dados-questoes-dia" }}
 {% endblock %}

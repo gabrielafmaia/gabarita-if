@@ -49,9 +49,9 @@
 
     <div class="row">
       <div class="col">
-        <div class="card" id="card-avaliacao">
+        <div class="card">
           <div class="card-body d-flex flex-column">
-            <h5 class="card-title">Questões respondidas</h5>
+            <h2 class="card-title">Questões respondidas</h2>
 
             <div class="mb-3">
               <span class="acertos">{{ acertos }} Acertos</span><br />
@@ -63,6 +63,38 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+  <div class="m-auto my-4" style="max-width: 80rem">
+    {{ estudo_semanal_dados|json_script:"dados-estudo-semanal" }}
+    <div class="card weekly-study-card" data-weekly-study data-current-week="{{ estudo_semanal_inicio }}" aria-busy="true">
+      <div class="card-body">
+        <div class="weekly-study-header">
+          <h2 class="card-title">Estudo semanal</h2>
+          <div class="weekly-study-navigation" aria-label="Navegar entre semanas">
+            <button type="button" class="weekly-study-nav" data-week-previous aria-label="Exibir semana anterior">
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <span class="weekly-study-date" data-week-label aria-live="polite">Carregando...</span>
+            <button
+              type="button"
+              class="weekly-study-nav"
+              data-week-next
+              aria-label="Exibir próxima semana"
+              disabled>
+              <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="weekly-study-chart">
+          <canvas data-weekly-chart role="img" aria-label="Questões resolvidas e percentual de acertos por dia da semana"></canvas>
+          <p class="weekly-study-empty" data-weekly-empty role="status" hidden>
+            Nenhuma questão respondida nesta semana.
+          </p>
+        </div>
+        <p class="weekly-study-error" data-weekly-error role="alert" hidden></p>
       </div>
     </div>
   </div>
@@ -129,4 +161,5 @@
     </div>
   </div>
 </section>
+
 {% endblock content %}
