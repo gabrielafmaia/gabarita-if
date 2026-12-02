@@ -1229,6 +1229,11 @@ th {
   background: var(--bs-gray-100);
 }
 
+.auth-content.auth-content-centered {
+  width: 100%;
+  justify-content: center;
+}
+
 .auth-login-shell .auth-content {
   align-items: safe center;
   overflow-y: auto;
@@ -1242,7 +1247,7 @@ th {
 
 .auth-form-column {
   width: 100%;
-  max-width: 35rem;
+  max-width: 36rem;
   margin: 0 auto;
   padding: 2rem;
 }
@@ -1410,18 +1415,16 @@ th {
 }
 
 #registration a {
-  color: var(--primary-color);
-  text-decoration: underline;
+  color: var(--bs-white);
+  text-decoration: none;
+}
+
+.auth-back a{
+  color: var(--primary-color) !important;
 }
 
 #registration .btn {
   padding: 15px 30px;
-}
-
-#registration .card {
-  color: var(--bs-white);
-  padding: 50px;
-  background-color: var(--bs-border-color-translucent);
 }
 
 .forgot-pass {
