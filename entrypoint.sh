@@ -1,11 +1,8 @@
 #!/bin/bash
+set -e  # interrompe o script se algum comando falhar
 
-# Espera o PostgreSQL estar pronto
-echo "Aguardando PostgreSQL..."
-while ! nc -z db 5432; do
-  sleep 0.1
-done
-echo "PostgreSQL iniciado"
+# O docker-compose.yml só inicia este container quando o PostgreSQL
+# estiver pronto (healthcheck), então as migrations podem rodar direto.
 
 # Executa migrations
 python manage.py migrate --noinput
