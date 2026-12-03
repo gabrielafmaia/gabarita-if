@@ -1,6 +1,6 @@
 {% extends "registration/base.html" %} {% load static crispy_forms_filters %} {% block content %}
-<div class="auth-shell auth-register-shell d-lg-flex">
-  <div class="auth-brand-pane order-2">
+<div class="auth-shell auth-register-shell d-flex min-vh-100">
+  <div class="auth-brand-pane d-none d-lg-flex order-lg-2 flex-column flex-shrink-0 w-50">
     <div class="auth-brand-content">
       <div class="auth-back mb-4">
         <a href="{% url 'website:index' %}" class="text-decoration-none">
@@ -12,11 +12,11 @@
       <p>Crie seu espaço de estudos e transforme prática em confiança para o IFRN.</p>
     </div>
   </div>
-  <div class="auth-content order-1">
+  <div class="auth-content order-lg-1 flex-grow-1 d-flex align-items-center justify-content-center">
     <div class="container">
       <div class="row align-items-center justify-content-center">
-        <div class="col auth-form-column">
-          <div class="auth-card">
+        <div class="col-12 auth-form-column px-3 px-sm-4 py-4 py-lg-5">
+          <div class="auth-card p-4 p-md-5">
             <div class="text-center">
               <h1>Crie sua conta</h1>
               <p class="auth-subtitle mb-4 small">Tenha tudo para estudar melhor em um só lugar.</p>

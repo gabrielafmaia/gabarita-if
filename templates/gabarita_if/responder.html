@@ -1,6 +1,6 @@
 {% extends "base.html" %} {% load static %} {% block content %}
 <section>
-  <div class="m-auto" style="max-width: 80rem; width: 100%; padding: 0 15px;">
+  <div class="container-fluid mx-auto px-0" style="max-width: 80rem">
     <nav aria-label="breadcrumb">
       <ol class="breadcrumb mb-3">
         <li class="breadcrumb-item"><a class="text-decoration-none text-muted" href="{% url 'gabarita_if:index' %}">Meu Painel</a></li>
@@ -26,9 +26,9 @@
       </div>
 
       {% if mostrar_feedback %}
-      <div class="card responder-status responder-feedback justify-content-center align-items-center gap-2 d-flex flex-column p-4">
+      <div class="card responder-status responder-feedback w-100 w-md-auto justify-content-center align-items-center gap-2 d-flex flex-column p-4">
         <span class="responder-sobretitulo text-muted">Resumo do seu desempenho</span>
-        <div class="d-flex align-items-center gap-4 flex-row">
+        <div class="d-flex flex-wrap justify-content-center align-items-center gap-3 gap-md-4">
           <span class="d-flex align-items-center gap-2 fs-2"><i class="fa-solid fa-bullseye fa-1x"></i>{{ total_respondidas }}</span>
           <span class="d-flex align-items-center gap-2 fs-2"><i class="fa-solid fa-circle-check fa-1x" style="color: var(--primary-color);"></i>{{ total_acertos }}</span>
           <span class="d-flex align-items-center gap-2 fs-2"><i class="fa-solid fa-circle-xmark fa-1x" style="color: var(--danger-color);"></i>{{ total_erros }}</span>
@@ -36,7 +36,7 @@
         <span class="d-flex align-items-center gap-2 small">Tempo gasto: {{ tempo_gasto_formatado }}</span>
       </div>
       {% else %}
-      <div class="d-flex align-items-center justify-content-center gap-2 card d-flex flex-row responder-status responder-cronometro">
+      <div class="d-flex align-items-center justify-content-center gap-2 card d-flex flex-row responder-status responder-cronometro w-100 w-md-auto">
         <span class="fs-1"><strong id="tempo-restante" data-segundos="{{ tempo_restante_segundos }}">{{ tempo_restante_formatado }}</strong></span>
       </div>
       {% endif %}
@@ -45,13 +45,8 @@
       <div class="d-flex flex-column gap-3">
         {% for object in objects %}
         <div class="col-12">
-          <div class="card" style="background-color: var(--bs-white); padding: 32px">
-            
-            <div class="d-flex justify-content-between align-items-center">
-              <div class="flex-grow-1">
-                {% include "gabarita_if/partials/_questao_header.html" %}
-              </div>
-            </div>
+          <div class="card bg-white p-3 p-md-4">
+            {% include "gabarita_if/partials/_questao_header.html" %}
 
             <div class="card-body p-0">
               {% include "gabarita_if/partials/_questao_textos.html" %}

@@ -52,11 +52,11 @@
 
   {% include "gabarita_if/partials/_questao_feedback.html" %}
 
-  <div class="justify-content-end form-btn d-flex align-items-center" style="gap: 8px">
+  <div class="form-btn d-flex flex-column flex-md-row align-items-stretch align-items-md-center justify-content-md-end gap-2">
     {% if user.is_authenticated %}
     <button
       type="button"
-      class="btn btn-outline-primary me-auto"
+      class="btn btn-outline-primary me-md-auto"
       hx-get="{% url 'gabarita_if:ajax-adicionar-questao-caderno' object.id %}"
       hx-target="#modal-body"
       hx-swap="innerHTML"
@@ -71,9 +71,9 @@
     <span></span>
     {% endif %}
 
-    <div class="d-flex align-items-center" style="gap: 8px">
+    <div class="d-grid d-md-flex align-items-md-center justify-content-md-end gap-2">
       {% if caderno_id %}
-      <nav aria-label="Paginação das questões" class="d-flex align-items-center gap-2">
+      <nav aria-label="Paginação das questões" class="d-grid d-md-flex align-items-md-center gap-2">
         {% if objects.has_previous %}
         <a
           class="btn btn-outline-primary"

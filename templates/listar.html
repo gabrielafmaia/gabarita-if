@@ -1,10 +1,10 @@
 {% extends "base.html" %} {% load static %} {% block content %}
 
-<header>
+<header class="px-3 px-md-5 py-4 py-md-5">
   <div class="m-auto" style="max-width: 80rem">
     {% if pesquisa_avaliacoes_dashboard or pesquisa_textos_dashboard or pesquisa_usuarios_dashboard or pesquisa_questoes_dashboard %}
     <nav aria-label="breadcrumb">
-      <ol class="breadcrumb mb-2">
+      <ol class="breadcrumb mb-2 flex-wrap">
         <li class="breadcrumb-item">
           <a class="text-decoration-none text-muted" href="{% url 'dashboard:index' %}">Dashboard</a>
         </li>
@@ -13,7 +13,7 @@
     </nav>
     {% elif questoes_area_estudante or avaliacoes_area_estudante or cadernos_area_estudante %}
     <nav aria-label="breadcrumb">
-      <ol class="breadcrumb mb-2">
+      <ol class="breadcrumb mb-2 flex-wrap">
         <li class="breadcrumb-item">
           <a class="text-decoration-none text-muted" href="{% url 'gabarita_if:index' %}">Meu Painel</a>
         </li>
@@ -21,10 +21,10 @@
       </ol>
     </nav>
     {% endif %}
-    <div class="d-flex align-items-center justify-content-between">
-      <h1>{{ titulo_pagina }}</h1>
+    <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+      <h1 class="mb-0">{{ titulo_pagina }}</h1>
 
-      <div>
+      <div class="d-grid d-sm-flex">
         {% if url_criar %}
         <a
           class="btn btn-primary btn-create btn-criar"

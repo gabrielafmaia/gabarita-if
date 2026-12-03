@@ -1,7 +1,7 @@
 {% load static %} {% for object in objects %}
 <div class="col">
   <p class="current">Questão <strong>{{ objects.number }}</strong> de {{ objects.paginator.num_pages }} encontrada(s)</p>
-  <div class="card" style="background-color: var(--bs-white); padding: 36px">
+  <div class="card bg-white" style="padding: 36px">
     {% include "gabarita_if/partials/_questao_header.html" %}
 
     <div class="card-body">

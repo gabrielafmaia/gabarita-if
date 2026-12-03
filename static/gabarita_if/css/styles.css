@@ -1171,15 +1171,7 @@ th {
 }
 
 .auth-shell {
-  height: 100vh;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.auth-brand-pane,
-.auth-content {
-  width: 50%;
-  height: 100%;
+  min-height: 100vh;
 }
 
 .auth-brand-pane {
@@ -1187,6 +1179,7 @@ th {
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 100vh;
   padding: 3rem;
   background: var(--bs-white);
 }
@@ -1225,7 +1218,8 @@ th {
 .auth-content {
   display: flex;
   align-items: center;
-  min-height: 0;
+  min-width: 0;
+  min-height: 100vh;
   background: var(--bs-gray-100);
 }
 
@@ -1234,26 +1228,13 @@ th {
   justify-content: center;
 }
 
-.auth-login-shell .auth-content {
-  align-items: safe center;
-  overflow-y: auto;
-}
-
-.auth-login-shell .auth-content > .container > .row {
-  height: 100%;
-  min-height: 0;
-  align-items: safe center !important;
-}
-
 .auth-form-column {
   width: 100%;
   max-width: 36rem;
   margin: 0 auto;
-  padding: 2rem;
 }
 
 .auth-card {
-  padding: clamp(2rem, 5vw, 3.25rem);
   border-radius: 1.25rem;
   background: var(--bs-white);
   border: 2px solid var(--bs-gray-300);
@@ -1308,48 +1289,9 @@ th {
   font-weight: 700;
 }
 
-.half,
-.container > .row {
+.half {
   height: 100vh;
   min-height: 700px;
-}
-
-@media (max-width: 991.98px) {
-  .auth-shell {
-    display: flex !important;
-    flex-direction: column;
-  }
-
-  .auth-brand-pane,
-  .auth-content {
-    width: 100%;
-  }
-
-  .auth-brand-pane {
-    height: 16rem;
-    min-height: 16rem;
-    flex: 0 0 16rem;
-    padding: 2.5rem 2rem;
-  }
-
-  .auth-content {
-    height: auto;
-    flex: 1 1 auto;
-  }
-
-  .auth-brand-content {
-    max-width: 30rem;
-    text-align: center;
-  }
-
-  .auth-logo {
-    width: min(100%, 18rem);
-    margin: 1rem auto;
-  }
-
-  .auth-brand-content p {
-    margin: 0 auto;
-  }
 }
 
 .contents,
@@ -1419,7 +1361,7 @@ th {
   text-decoration: none;
 }
 
-.auth-back a{
+.auth-back a {
   color: var(--primary-color) !important;
 }
 
@@ -1533,7 +1475,7 @@ header {
   }
 }
 section {
-  padding: 50px;
+  padding: clamp(1rem, 4vw, 3.125rem);
 }
 
 .btn-close {
@@ -1600,7 +1542,6 @@ i {
   border: 2px solid var(--bs-gray-300);
   border-radius: 12px;
   background-color: var(--bs-white);
-  /* box-shadow: 0 4px 6px #2020201a; */
 }
 
 .card-body {
@@ -2413,7 +2354,9 @@ main .accordion:has(.show) {
   background: transparent;
   opacity: 0;
   cursor: pointer;
-  transition: opacity 0.15s ease-in-out, color 0.15s ease-in-out;
+  transition:
+    opacity 0.15s ease-in-out,
+    color 0.15s ease-in-out;
 }
 
 .alternativa-container:hover .alternativa-cortar,
@@ -2776,14 +2719,17 @@ fieldset:disabled .btn {
   line-height: 1.5;
 }
 
-.ts-wrapper.form-select-sm .ts-control, .ts-wrapper.multi.has-items .ts-control{
+.ts-wrapper.form-select-sm .ts-control,
+.ts-wrapper.multi.has-items .ts-control {
   min-height: calc(1.5em + 0.5rem + 4px);
   padding: 0.25rem 0.5rem;
   font-size: 0.875rem;
 }
 
-.input-group-sm>.ts-wrapper.has-items .ts-control, .ts-wrapper.form-control-sm.has-items .ts-control, .ts-wrapper.form-select-sm.has-items .ts-control{
-padding-bottom: 0.25rem;
+.input-group-sm > .ts-wrapper.has-items .ts-control,
+.ts-wrapper.form-control-sm.has-items .ts-control,
+.ts-wrapper.form-select-sm.has-items .ts-control {
+  padding-bottom: 0.25rem;
 }
 
 .ts-wrapper.focus .ts-control {
@@ -2832,16 +2778,6 @@ padding-bottom: 0.25rem;
 
 .modal {
   color: var(--bs-body-color);
-}
-
-@media (max-width: 575.98px) {
-  .auth-form-column {
-    padding: 1.25rem;
-  }
-
-  .auth-card {
-    padding: 1.75rem 1.25rem;
-  }
 }
 
 .bloco-item {

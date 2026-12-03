@@ -1,15 +1,15 @@
-<div class="card-header d-flex justify-content-between" style="all: unset">
-  <p class="fw-bold m-0 d-flex align-items-center">
-    {{ object.fonte }} <span class="mx-2 fs-4">•</span> Código da Questão:
-    <span class="codigo-questao ms-1 me-2">{{ object.codigo }}</span>
+<div
+  class="card-header d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-2 p-0 border-0 bg-transparent">
+  <p class="fw-bold m-0 d-flex flex-nowrap align-items-center text-nowrap">
+    {{ object.fonte }} <span class="mx-2 fs-4">•</span> Código da Questão: {{ object.codigo }}
   </p>
-  <div class="d-flex gap-1 align-items-center">
-    <span class="badge">{{ object.disciplina }}</span>
+  <div class="d-flex flex-wrap gap-1 align-items-center w-100 w-md-auto justify-content-md-end">
+    <span class="badge text-wrap text-start">{{ object.disciplina }}</span>
     {% for assunto in object.assunto.all %}
-      <span class="badge">{{ assunto }}</span>
+    <span class="badge text-wrap text-start">{{ assunto }}</span>
     {% endfor %}
     <span
-      class="badge"
+      class="badge text-wrap text-start"
       style="
         {% if object.dificuldade == 'Fácil' %}background-color: var(--primary-color); border-color: var(--primary-color);
         {% elif object.dificuldade == 'Média' %}background-color: var(--warning-color); border-color: var(--warning-color);
