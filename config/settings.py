@@ -16,15 +16,6 @@ from decouple import config
 from pathlib import Path
 from dotenv import load_dotenv, find_dotenv
 
-# Configuração para WeasyPrint no Windows
-if sys.platform == "win32":
-    # Ajuste o caminho conforme sua instalação do MSYS2
-    msys2_path = r"C:\msys64\mingw64\bin"
-    if os.path.exists(msys2_path):
-        os.environ['WEASYPRINT_DLL_DIRECTORIES'] = msys2_path
-        # Adiciona ao PATH do sistema
-        os.environ['PATH'] = f"{msys2_path};{os.environ['PATH']}"
-
 load_dotenv(find_dotenv())
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -51,7 +42,6 @@ THIRD_PARTY_APPS = [
     "crispy_bootstrap5",
     "django_tables2",
     "django_filters",
-    "django_extensions",
     "django_htmx",
     "tinymce",
 ]
@@ -186,13 +176,7 @@ DJANGO_TABLES2_TABLE_ATTRS = {
 }
 
 TINYMCE_DEFAULT_CONFIG = {
-    'height': 360,
-    'width': '100%',
-    'menubar': False,
-    'plugins': 'lists link image code table',
-    'toolbar': 'undo redo | formatselect | bold italic | '
-               'alignleft aligncenter alignright | '
-               'bullist numlist | link image | code',
+    'width': '100%'
 }
 
 
