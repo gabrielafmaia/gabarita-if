@@ -14,7 +14,8 @@ praticar e acompanhar o desempenho.
 
 - [Manual técnico](docs/manual_tecnico.md) — instalação, configuração e
   informações sobre a estrutura do projeto.
-- [Manual do usuário]() — orientações para navegar pela plataforma e organizar os estudos.
+- [Manual do usuário](docs/manual_usuario.html) — orientações para navegar pela plataforma e
+  organizar os estudos.
 - [Relatório final do Projeto Integrador (PDF)](https://files.catbox.moe/2h81om.pdf).
 
 ## Colaboradores

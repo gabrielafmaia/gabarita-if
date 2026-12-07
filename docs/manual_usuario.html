@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Manual do usuário do Gabarita IF: acesso, questões, avaliações, cadernos e administração." />
+    <title>Gabarita IF - Manual do Usuário</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap"
+      rel="stylesheet" />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous" />
+    <style>
+      :root {
+        --primary-color: #4cc49e;
+        --primary-emphasis: #d3f5ea;
+        --primary-dark: #44ab8a;
+        --primary-darkest: #2e7c6b;
+        --secondary-color: #423f75;
+        --secondary-emphasis: #d4d3f5;
+        --secondary-dark: #312f58;
+        --danger-color: #ff7a71;
+        --danger-emphasis: #ffcac7;
+        --danger-dark: #c51305;
+        --warning-color: #fdd814;
+        --bs-white: #ffffff;
+        --bs-gray-dark: #343a40;
+        --bs-gray-100: #f8f9fa;
+        --bs-gray-200: #e9ecef;
+        --bs-gray-300: #dee2e6;
+        --bs-gray-400: #ced4da;
+        --bs-gray-500: #adb5bd;
+        --bs-gray-600: #6c757d;
+        --bs-gray-700: #495057;
+        --bs-gray-800: #343a40;
+        --bs-gray-900: #212529;
+        --bs-dark: #212529;
+        --bs-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0));
+        --bs-body-font-family: "Google Sans", sans-serif;
+        --bs-body-font-size: 1rem;
+        --bs-body-font-weight: 400;
+        --bs-body-line-height: 1.5;
+        --bs-body-color: #495057; /* gray-700 */
+        --bs-body-bg: #f6f7fc;
+        --bs-border-width: 1px;
+        --bs-border-style: solid;
+        --bs-border-color: #dee2e6;
+        --bs-border-color-translucent: rgba(0, 0, 0, 0.175);
+        --bs-border-radius: 12px;
+        --bs-border-radius-sm: 0.25rem;
+        --bs-border-radius-lg: 0.5rem;
+        --bs-border-radius-xl: 1rem;
+        --bs-border-radius-2xl: 2rem;
+        --bs-border-radius-pill: 50rem;
+      }
+      body {
+        font-family: "Google Sans", sans-serif;
+        background-color: var(--bs-body-bg);
+      }
+      .card {
+        padding: 20px;
+        border: 2px solid var(--bs-gray-300);
+        border-radius: 12px;
+        background-color: var(--bs-white);
+      }
+      header {
+        background-color: var(--bs-white);
+      }
+      a {
+        color: var(--bs-body-color);
+      }
+      .list-group-item {
+        background-color: var(--bs-white);
+        border: none;
+      }
+      .btn {
+        border-radius: 15px;
+        transition: 0.25s;
+        padding: 8px 16px;
+        outline: none !important;
+        box-shadow: 0 -1px 5px #2020201a inset;
+        background-color: var(--primary-color) !important;
+        border: 2px solid var(--primary-color) !important;
+        color: var(--bs-white) !important;
+      }
+      .btn:hover {
+        background-color: var(--primary-dark) !important;
+        border-bottom: 2px solid var(--primary-dark) !important;
+      }
+      .alert-success {
+        background-color: var(--primary-emphasis);
+        color: var(--primary-darkest);
+        border-color: var(--primary-dark);
+      }
+      .alert-danger {
+        background-color: var(--danger-emphasis);
+        color: var(--danger-dark);
+        border-color: var(--danger-dark);
+      }
+      .text-bg-secondary {
+        background-color: var(--secondary-emphasis) !important;
+        color: var(--secondary-dark) !important;
+      }
+    </style>
+  </head>
+  <body id="topo" class="bg-body-tertiary text-body">
+    <a class="visually-hidden-focusable position-absolute top-0 start-0 z-3 p-2 text-bg-dark rounded" href="#conteudo">
+      Pular para o conteúdo
+    </a>
+    <header class="py-5 border-bottom">
+      <div class="container">
+        <h1 class="fw-bold">Manual do Usuário do Gabarita IF</h1>
+        <hr />
+        <p class="lead mb-0">
+          Aprenda a entrar na plataforma, praticar com questões, organizar seus estudos em cadernos, realizar avaliações
+          e utilizar as ferramentas de gestão disponíveis.
+        </p>
+      </div>
+    </header>
+
+    <div class="container py-4">
+      <div class="row g-4 align-items-start">
+        <nav class="col-lg-3" aria-label="Navegação do manual">
+          <div class="card">
+            <div class="card-body">
+              <h2 class="h5">Neste manual</h2>
+              <ol class="list-group list-group-numbered list-group-flush">
+                <li class="list-group-item px-0 py-1">
+                  <a href="#apresentacao">Apresentação</a>
+                </li>
+                <li class="list-group-item px-0 py-1">
+                  <a href="#perfis">Perfis de usuário</a>
+                </li>
+                <li class="list-group-item px-0 py-1">
+                  <a href="#primeiro-acesso">Primeiro acesso</a>
+                </li>
+                <li class="list-group-item px-0 py-1">
+                  <a href="#tela">Conhecendo a tela</a>
+                </li>
+                <li class="list-group-item px-0 py-1">
+                  <a href="#tarefas">Tarefas por perfil</a>
+                </li>
+                <li class="list-group-item px-0 py-1">
+                  <a href="#mensagens">Mensagens do sistema</a>
+                </li>
+                <li class="list-group-item px-0 py-1">
+                  <a href="#faq">Perguntas frequentes</a>
+                </li>
+                <li class="list-group-item px-0 py-1"><a href="#contato">Contato</a></li>
+              </ol>
+            </div>
+          </div>
+        </nav>
+
+        <main id="conteudo" class="col-lg-9 d-grid gap-4">
+          <aside class="alert alert-warning mb-0">
+            <strong>Endereço de acesso do Gabarita IF:</strong>
+            <a href="http://gabarita-if.spaincentral.cloudapp.azure.com/">
+              gabarita-if.spaincentral.cloudapp.azure.com
+            </a>
+            . Para uma instalação local, o endereço padrão é <code>http://127.0.0.1:8000/</code>; ele só funciona no
+            computador onde o sistema está instalado.
+          </aside>
+
+          <section id="apresentacao" class="card p-3 p-md-4">
+            <h2 class="h3 border-bottom border-2 pb-2 mb-3">1. Apresentação</h2>
+            <p>
+              O Gabarita IF é uma plataforma de estudos para ajudar na preparação para o Exame de Seleção do Instituto
+              Federal do Rio Grande do Norte (IFRN). Ela reúne questões de processos seletivos anteriores e simulados
+              oficiais do IFRN e da Meta IFRN para que você pratique em um só lugar.
+            </p>
+            <p>Com uma conta, você pode:</p>
+            <ul>
+              <li>pesquisar questões por disciplina, assunto, ano, fonte, dificuldade e situação;</li>
+              <li>responder questões e consultar o gabarito comentado;</li>
+              <li>organizar questões em cadernos personalizados;</li>
+              <li>realizar provas e simulados on-line ou baixar uma versão em PDF para imprimir;</li>
+              <li>acompanhar acertos, erros e estatísticas do seu estudo.</li>
+            </ul>
+            <p>
+              O sistema funciona em navegadores de computador e celular. Os nomes de botões podem aparecer com pequenas
+              diferenças de tamanho conforme a tela.
+            </p>
+          </section>
+
+          <section id="perfis" class="card p-3 p-md-4">
+            <h2 class="h3 border-bottom border-2 pb-2 mb-3">2. Perfis de usuário</h2>
+            <p>
+              A área do estudante fica disponível para qualquer conta autenticada. As ações administrativas dependem das
+              permissões atribuídas à conta.
+            </p>
+            <div class="row row-cols-1 row-cols-md-3 g-3">
+              <article class="col">
+                <div class="card h-100 bg-body-tertiary">
+                  <div class="card-body">
+                    <h3 class="h5 card-title">Visitante</h3>
+                    <p>
+                      Pode consultar a página pública de apresentação, criar uma conta, entrar ou solicitar a
+                      recuperação de senha. Para responder questões e usar a área do estudante, precisa entrar na conta.
+                    </p>
+                  </div>
+                </div>
+              </article>
+              <article class="col">
+                <div class="card h-100 bg-body-tertiary">
+                  <div class="card-body">
+                    <h3 class="h5 card-title">Estudante</h3>
+                    <p>
+                      É a conta comum usada por quem estuda. A interface chama essa área de “Área do estudante”. Ela
+                      permite praticar questões, responder avaliações, criar cadernos, comentar questões e acompanhar o
+                      próprio desempenho.
+                    </p>
+                  </div>
+                </div>
+              </article>
+              <article class="col">
+                <div class="card h-100 bg-body-tertiary">
+                  <div class="card-body">
+                    <h3 class="h5 card-title">Administrador e equipe de gestão</h3>
+                    <p>
+                      A navegação administrativa aparece para contas superusuárias. A equipe também pode receber
+                      permissões individuais do Django para ações específicas. A disponibilidade de criar, consultar,
+                      editar ou excluir cada tipo de registro depende das permissões concedidas.
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section id="primeiro-acesso" class="card p-3 p-md-4">
+            <h2 class="h3 border-bottom border-2 pb-2 mb-3">3. Primeiro acesso</h2>
+            <h3 class="h5">Endereço do sistema</h3>
+            <p>
+              Abra no navegador o endereço oficial do Gabarita IF:
+              <a href="http://gabarita-if.spaincentral.cloudapp.azure.com/">
+                gabarita-if.spaincentral.cloudapp.azure.com
+              </a>
+              . O endereço <code>http://127.0.0.1:8000/</code> é apenas o padrão de uma instalação local.
+            </p>
+
+            <h3 class="h5">Como criar uma conta</h3>
+            <ol>
+              <li>Na página inicial, clique em <strong>Entrar</strong> ou em <strong>Comece Já!</strong>.</li>
+              <li>Na tela <strong>Entrar</strong>, clique em <strong>Cadastre-se</strong>.</li>
+              <li>Informe seu <strong>E-mail</strong>.</li>
+              <li>Digite uma senha e repita a mesma senha em <strong>Confirmação de senha</strong>.</li>
+              <li>Clique em <strong>Cadastrar</strong>.</li>
+            </ol>
+            <p>
+              O cadastro público pede e-mail, senha e confirmação da senha. Siga os avisos que aparecerem caso a senha
+              não atenda às regras exibidas pelo sistema.
+            </p>
+            <figure class="figure d-block w-100 p-3 bg-white border rounded">
+              <img
+                class="figure-img img-fluid rounded border"
+                src="img/cadastro.png"
+                alt="Tela de cadastro do Gabarita IF, com campos de e-mail e senha." />
+              <figcaption class="figure-caption mt-2">
+                Tela real de cadastro. A imagem não contém dados pessoais; os campos estão vazios. Destaques: e-mail,
+                senha, confirmação e botão <strong>Cadastrar</strong>.
+              </figcaption>
+            </figure>
+
+            <h3 class="h5">Como entrar na conta</h3>
+            <ol>
+              <li>Na página inicial, clique em <strong>Entrar</strong>.</li>
+              <li>Digite o e-mail usado no cadastro.</li>
+              <li>Digite sua senha.</li>
+              <li>Clique em <strong>Entrar</strong>.</li>
+            </ol>
+            <p>
+              O acesso é feito com o e-mail, não com um nome de usuário. Depois do login, uma conta de estudo segue para
+              <strong>Meu Painel</strong>. Uma conta superusuária segue para o <strong>Dashboard</strong>.
+            </p>
+
+            <h3 class="h5">Como recuperar a senha</h3>
+            <ol>
+              <li>Na tela <strong>Entrar</strong>, clique em <strong>Esqueci minha senha</strong>.</li>
+              <li>Informe o e-mail associado à conta.</li>
+              <li>Clique em <strong>Enviar instruções</strong>.</li>
+              <li>
+                Abra a mensagem recebida e use o link para criar uma nova senha. Se não encontrar a mensagem, confira a
+                pasta de spam e aguarde alguns minutos.
+              </li>
+              <li>Digite a nova senha duas vezes e clique em <strong>Salvar nova senha</strong>.</li>
+              <li>Volte ao login e entre com o e-mail e a nova senha.</li>
+            </ol>
+            <p>
+              A tela informa que as instruções foram enviadas se houver uma conta com aquele e-mail. A entrega depende
+              de o serviço de e-mail estar configurado e disponível na instalação. Se o link estiver expirado ou
+              inválido, solicite uma nova mensagem pela tela de recuperação.
+            </p>
+
+            <h3 class="h5">Primeiro acesso depois do cadastro</h3>
+            <ol>
+              <li>
+                Após o cadastro, aguarde a mensagem
+                <strong>Cadastro realizado com sucesso! Faça login para acessar o sistema.</strong>.
+              </li>
+              <li>Na tela de login, informe o mesmo e-mail e a senha criada.</li>
+              <li>Clique em <strong>Entrar</strong> para abrir <strong>Meu Painel</strong>.</li>
+              <li>
+                Se desejar, abra o menu do avatar e escolha <strong>Perfil</strong> para completar nome e sobrenome.
+                Isso é opcional para usar as ferramentas de estudo.
+              </li>
+            </ol>
+          </section>
+
+          <section id="tela" class="card p-3 p-md-4">
+            <h2 class="h3 border-bottom border-2 pb-2 mb-3">4. Conhecendo a tela</h2>
+            <h3 class="h5">Página pública</h3>
+            <p>
+              A página inicial apresenta o Gabarita IF e tem atalhos para as seções
+              <strong>Início</strong>, <strong>Sobre</strong>, <strong>Funcionalidades</strong> e
+              <strong>Experimente</strong>. O botão <strong>Entrar</strong> abre o acesso à conta.
+            </p>
+            <figure class="figure d-block w-100 p-3 bg-white border rounded">
+              <img
+                class="figure-img img-fluid rounded border"
+                src="img/pagina-inicial.png"
+                alt="Página pública do Gabarita IF com apresentação e botão Comece Já!" />
+              <figcaption class="figure-caption mt-2">
+                Página pública real. O botão <strong>Comece Já!</strong> leva à tela de login, onde também é possível
+                abrir o cadastro.
+              </figcaption>
+            </figure>
+
+            <h3 class="h5">Área do estudante</h3>
+            <p>
+              Depois do login, o botão com três linhas no alto da tela abre ou recolhe a navegação lateral. Nela ficam:
+            </p>
+            <ul>
+              <li><strong>Meu Painel</strong>: atalhos para praticar e um resumo do estudo;</li>
+              <li><strong>Questões</strong>: pesquisa, filtros e resolução de questões;</li>
+              <li><strong>Avaliações</strong>: provas e simulados;</li>
+              <li><strong>Cadernos</strong>: listas pessoais de questões;</li>
+              <li><strong>Meu Desempenho</strong>: gráficos e resultados por assunto e avaliação.</li>
+            </ul>
+            <p>
+              O avatar no canto superior abre <strong>Perfil</strong>, <strong>Alterar Senha</strong>,
+              <strong>Página inicial</strong> e <strong>Sair</strong>.
+            </p>
+            <figure class="figure d-block w-100 p-3 bg-white border rounded">
+              <img
+                class="figure-img img-fluid rounded border"
+                src="img/painel-estudante.png"
+                alt="Meu Painel com atalhos para questões, provas, simulados, desempenho e cadernos." />
+              <figcaption class="figure-caption mt-2">
+                Meu Painel com conteúdo de exemplo. Os atalhos para <strong>Questões</strong>, <strong>Provas</strong>,
+                <strong>Simulados</strong> e cadernos aparecem antes dos resumos de desempenho.
+              </figcaption>
+              <div class="d-flex flex-wrap gap-2 mt-2" aria-label="Elementos destacados na tela">
+                <span class="badge text-bg-secondary">Menu lateral: navegação</span>
+                <span class="badge text-bg-secondary">Cards: atalhos de estudo</span>
+                <span class="badge text-bg-secondary">Meu Desempenho: resumo pessoal</span>
+              </div>
+            </figure>
+
+            <h3 class="h5">Área administrativa</h3>
+            <p>
+              Quando uma conta superusuária entra, o menu apresenta também a seção
+              <strong>Área do admin</strong>. O item <strong>Cadastro</strong> abre links para
+              <strong>Questões</strong>, <strong>Avaliações</strong> e <strong>Textos de Apoio</strong>. O item
+              <strong>Usuários</strong> abre a gestão de contas. A área administrativa também mantém os atalhos da área
+              do estudante.
+            </p>
+
+            <h3 class="h5">Áreas principais</h3>
+            <ul>
+              <li>
+                <strong>Questões:</strong> mostra uma questão por vez, a fonte, o código, a disciplina, os assuntos, a
+                dificuldade e as alternativas.
+              </li>
+              <li>
+                <strong>Avaliações:</strong> separa <strong>Provas</strong> e <strong>Simulados</strong>, permite
+                ordenar pelo ano e exibe a situação de realização.
+              </li>
+              <li>
+                <strong>Cadernos:</strong> mostra os cadernos criados pela própria conta e o total de assuntos, questões
+                e questões respondidas.
+              </li>
+              <li>
+                <strong>Meu Desempenho:</strong> apresenta acertos e erros, resultados por avaliação, percentual por
+                assunto e questões realizadas por dia.
+              </li>
+              <li>
+                <strong>Dashboard:</strong> para quem tem acesso de gestão, mostra contagens e atalhos para administrar
+                os registros.
+              </li>
+            </ul>
+          </section>
+
+          <section id="tarefas" class="card p-3 p-md-4">
+            <h2 class="h3 border-bottom border-2 pb-2 mb-3">5. Tarefas por perfil</h2>
+            <p>
+              Os passos abaixo usam os rótulos existentes na interface. Se uma opção não aparecer para sua conta, ela
+              pode exigir login ou permissão administrativa.
+            </p>
+
+            <h3 class="h5">5.1 Conta de estudo (área do estudante)</h3>
+
+            <article class="card p-3 p-md-4 mb-3">
+              <h3 class="h5">Como pesquisar e filtrar questões</h3>
+              <p><strong>Para:</strong> qualquer conta autenticada.</p>
+              <h4 class="h6 fw-bold">Passo a passo</h4>
+              <ol>
+                <li>Abra <strong>Questões</strong> no menu lateral.</li>
+                <li>Clique no painel <strong>Filtros</strong> para expandi-lo.</li>
+                <li>
+                  Escolha uma ou mais <strong>Disciplinas</strong>. Depois dessa escolha, os
+                  <strong>Assuntos</strong> correspondentes ficam disponíveis.
+                </li>
+                <li>
+                  Se desejar, escolha <strong>Fontes</strong>, <strong>Anos</strong>, <strong>Dificuldades</strong> ou
+                  <strong>Status</strong>. Também é possível informar o código da questão.
+                </li>
+                <li>Clique em <strong>Buscar</strong> para aplicar os critérios.</li>
+                <li>
+                  Use <strong>Anterior</strong> e <strong>Próxima</strong> para percorrer os resultados; a tela
+                  apresenta uma questão por vez.
+                </li>
+                <li>Para voltar à busca sem critérios, abra os filtros e clique em <strong>Limpar filtros</strong>.</li>
+              </ol>
+              <p>
+                Em <strong>Status</strong>, os critérios disponíveis são <strong>Respondidas</strong>,
+                <strong>Não Respondidas</strong>, <strong>Corretas</strong> e <strong>Incorretas</strong>.
+              </p>
+              <div class="alert alert-success mb-3">
+                <strong>Resultado esperado:</strong> a lista mostra questões que correspondem aos filtros escolhidos,
+                com a contagem e os controles de navegação.
+              </div>
+              <div class="alert alert-danger mb-3">
+                <strong>E se der errado?</strong> Se nenhum item aparecer, remova alguns critérios ou clique em
+                <strong>Limpar filtros</strong>. Assuntos só são carregados depois de selecionar uma disciplina.
+              </div>
+            </article>
+
+            <figure class="figure d-block w-100 p-3 bg-white border rounded">
+              <img
+                class="figure-img img-fluid rounded border"
+                src="img/questoes.png"
+                alt="Tela Questões com filtro recolhido e questão fictícia de múltipla escolha." />
+              <figcaption class="figure-caption mt-2">
+                Tela real de questões com conteúdo de demonstração. O painel
+                <strong>Filtros</strong> fica acima da questão; as alternativas e o botão
+                <strong>Responder</strong> aparecem no cartão.
+              </figcaption>
+              <div class="d-flex flex-wrap gap-2 mt-2">
+                <span class="badge text-bg-secondary">Filtros</span>
+                <span class="badge text-bg-secondary">Alternativas A–D</span>
+                <span class="badge text-bg-secondary">Adicionar questão a um caderno</span>
+                <span class="badge text-bg-secondary">Responder</span>
+              </div>
+            </figure>
+
+            <article class="card p-3 p-md-4 mb-3">
+              <h3 class="h5">Como baixar questões em PDF</h3>
+              <p><strong>Para:</strong> qualquer conta autenticada.</p>
+              <h4 class="h6 fw-bold">Passo a passo</h4>
+              <ol>
+                <li>Abra <strong>Questões</strong> e expanda <strong>Filtros</strong>.</li>
+                <li>Selecione pelo menos um <strong>Assunto</strong>.</li>
+                <li>Se necessário, escolha outros critérios e clique em <strong>Buscar</strong>.</li>
+                <li>Clique em <strong>Baixar em PDF</strong>.</li>
+                <li>Abra ou salve o arquivo baixado no navegador.</li>
+              </ol>
+              <div class="alert alert-success mb-3">
+                <strong>Resultado esperado:</strong> o navegador baixa um PDF com as questões que correspondem aos
+                filtros.
+              </div>
+              <div class="alert alert-danger mb-3">
+                <strong>E se der errado?</strong> A exportação exige um assunto selecionado. Se não houver questões para
+                os filtros, reduza os critérios e tente novamente.
+              </div>
+            </article>
+
+            <article class="card p-3 p-md-4 mb-3">
+              <h3 class="h5">Como responder e revisar uma questão</h3>
+              <p><strong>Para:</strong> qualquer conta autenticada.</p>
+              <h4 class="h6 fw-bold">Passo a passo</h4>
+              <ol>
+                <li>Na página <strong>Questões</strong>, localize uma questão.</li>
+                <li>Marque o botão de opção ao lado da alternativa escolhida.</li>
+                <li>
+                  Se quiser eliminar uma alternativa enquanto pensa, clique no ícone de tesoura daquela opção. Isso é
+                  apenas uma ajuda visual.
+                </li>
+                <li>Clique em <strong>Responder</strong>.</li>
+                <li>
+                  Leia o retorno de acerto ou erro. Depois da resposta, consulte
+                  <strong>Gabarito comentado</strong>; se houver, abra também <strong>Vídeo solução</strong> ou
+                  <strong>Comentários</strong>.
+                </li>
+                <li>
+                  Para tentar a mesma questão novamente, clique em <strong>Refazer</strong> e escolha outra alternativa.
+                </li>
+              </ol>
+              <div class="alert alert-success mb-3">
+                <strong>Resultado esperado:</strong> a alternativa correta fica destacada e a tela informa se você
+                acertou. Se disponível, o gabarito comentado e os demais materiais aparecem abaixo das alternativas.
+              </div>
+              <div class="alert alert-danger mb-3">
+                <strong>E se der errado?</strong> É necessário marcar uma alternativa antes de responder. Se ela já foi
+                respondida, use <strong>Refazer</strong> para liberar uma nova tentativa.
+              </div>
+            </article>
+
+            <article class="card p-3 p-md-4 mb-3">
+              <h3 class="h5">Como comentar uma questão</h3>
+              <p><strong>Para:</strong> qualquer conta autenticada.</p>
+              <h4 class="h6 fw-bold">Passo a passo</h4>
+              <ol>
+                <li>Responda a questão para abrir as abas de revisão.</li>
+                <li>Abra a aba <strong>Comentários</strong>.</li>
+                <li>Digite sua contribuição no campo <strong>Escreva um comentário...</strong>.</li>
+                <li>Clique em <strong>Publicar</strong>.</li>
+              </ol>
+              <div class="alert alert-success mb-3">
+                <strong>Resultado esperado:</strong> a mensagem
+                <strong>Comentário publicado com sucesso.</strong> confirma a publicação.
+              </div>
+              <div class="alert alert-danger mb-3">
+                <strong>E se der errado?</strong> O comentário não pode ficar vazio. Se o texto não for aceito, revise-o
+                e tente publicar novamente. Você pode editar ou remover os próprios comentários.
+              </div>
+            </article>
+
+            <article class="card p-3 p-md-4 mb-3">
+              <h3 class="h5">Como criar um caderno personalizado</h3>
+              <p><strong>Para:</strong> qualquer conta autenticada.</p>
+              <h4 class="h6 fw-bold">Passo a passo</h4>
+              <ol>
+                <li>
+                  Abra <strong>Cadernos</strong> no menu lateral ou clique em <strong>Criar novo caderno</strong> no Meu
+                  Painel.
+                </li>
+                <li>Clique em <strong>Criar caderno</strong> se estiver na lista de cadernos.</li>
+                <li>Na seção <strong>Identificação</strong>, informe o campo obrigatório <strong>Nome</strong>.</li>
+                <li>
+                  Em <strong>Filtros gerais</strong>, escolha quais questões incluir: todas, não respondidas, já
+                  respondidas, acertadas ou erradas. Se desejar, limite por dificuldade e fonte.
+                </li>
+                <li>
+                  Em <strong>Blocos de questões</strong>, escolha a disciplina e, se desejar, um ou mais assuntos. Use
+                  os botões <strong>+</strong> e <strong>-</strong> para ajustar a quantidade de questões do bloco.
+                </li>
+                <li>
+                  Para misturar conteúdos, clique em <strong>Adicionar bloco de questões</strong> e configure o novo
+                  bloco.
+                </li>
+                <li>Escolha uma <strong>Cor da capa</strong> se quiser personalizar a aparência.</li>
+                <li>Confira o <strong>Resumo da lista</strong> e clique em <strong>Salvar</strong>.</li>
+              </ol>
+              <div class="alert alert-success mb-3">
+                <strong>Resultado esperado:</strong> o caderno é criado e aparece em <strong>Cadernos</strong>. A
+                mensagem confirma a criação e informa o nome escolhido. O total efetivo depende das questões disponíveis
+                para os filtros.
+              </div>
+              <div class="alert alert-danger mb-3">
+                <strong>E se der errado?</strong> Confira o nome e as seleções do bloco. Se o caderno ficar vazio, pode
+                não haver questões cadastradas para a combinação escolhida; edite os blocos ou adicione questões
+                manualmente.
+              </div>
+            </article>
+            <figure class="figure d-block w-100 p-3 bg-white border rounded">
+              <img
+                class="figure-img img-fluid rounded border"
+                src="img/criar-caderno.png"
+                alt="Janela Criar caderno com o campo Nome e o início dos filtros gerais." />
+              <figcaption class="figure-caption mt-2">
+                Janela real de criação do caderno. Preencha o nome e use os filtros para definir quais questões farão
+                parte dele.
+              </figcaption>
+            </figure>
+
+            <article class="card p-3 p-md-4 mb-3">
+              <h3 class="h5">Como adicionar uma questão a um caderno</h3>
+              <p><strong>Para:</strong> qualquer conta autenticada.</p>
+              <h4 class="h6 fw-bold">Passo a passo</h4>
+              <ol>
+                <li>Abra <strong>Questões</strong> e localize a questão desejada.</li>
+                <li>Clique em <strong>Adicionar questão a um caderno</strong>.</li>
+                <li>Marque um ou mais cadernos na janela que abrir.</li>
+                <li>Clique em <strong>Salvar</strong> no rodapé da janela.</li>
+                <li>
+                  Se ainda não tiver um caderno, clique em <strong>Criar novo caderno</strong> nessa mesma janela,
+                  preencha os dados e salve.
+                </li>
+              </ol>
+              <div class="alert alert-success mb-3">
+                <strong>Resultado esperado:</strong> a mensagem
+                <strong>Caderno atualizado com sucesso!</strong> confirma a alteração. No fluxo de criação pela questão,
+                a mensagem informa que o caderno foi criado e a questão adicionada.
+              </div>
+              <div class="alert alert-danger mb-3">
+                <strong>E se der errado?</strong> Se aparecer <strong>Selecione um caderno válido.</strong>, selecione
+                um caderno da lista e tente salvar novamente.
+              </div>
+            </article>
+
+            <article class="card p-3 p-md-4 mb-3">
+              <h3 class="h5">Como abrir, editar ou remover um caderno</h3>
+              <p>
+                <strong>Para:</strong> qualquer conta autenticada; cada pessoa gerencia apenas os próprios cadernos.
+              </p>
+              <h4 class="h6 fw-bold">Passo a passo</h4>
+              <ol>
+                <li>Abra <strong>Cadernos</strong>.</li>
+                <li>
+                  No cartão do caderno, abra o menu de ações e escolha <strong>Detalhar</strong> para ver e responder as
+                  questões.
+                </li>
+                <li>
+                  Para alterar o nome, cor ou seleção de questões, escolha <strong>Editar</strong> e clique em
+                  <strong>Salvar</strong>.
+                </li>
+                <li>Para apagar o caderno, escolha <strong>Remover</strong>.</li>
+                <li>
+                  Na confirmação, clique em <strong>Remover</strong> para confirmar ou em <strong>Cancelar</strong> para
+                  manter o caderno.
+                </li>
+              </ol>
+              <div class="alert alert-success mb-3">
+                <strong>Resultado esperado:</strong> ao editar, aparece
+                <strong>Caderno atualizado com sucesso!</strong>. Ao remover, aparece
+                <strong>Caderno removido com sucesso!</strong> e o cartão deixa a lista.
+              </div>
+              <div class="alert alert-danger mb-3">
+                <strong>E se der errado?</strong> Confirme que está na conta que criou o caderno. Se o caderno não tiver
+                questões, abra-o e use <strong>Adicionar questões</strong>.
+              </div>
+            </article>
+
+            <article class="card p-3 p-md-4 mb-3">
+              <h3 class="h5">Como realizar uma prova ou um simulado on-line</h3>
+              <p><strong>Para:</strong> qualquer conta autenticada.</p>
+              <h4 class="h6 fw-bold">Passo a passo</h4>
+              <ol>
+                <li>Abra <strong>Avaliações</strong> no menu lateral.</li>
+                <li>Escolha a aba <strong>Provas</strong> ou <strong>Simulados</strong>.</li>
+                <li>Localize a avaliação. Use a ordenação por <strong>Ano</strong> para mudar a ordem, se desejar.</li>
+                <li>
+                  Clique em <strong>Responder avaliação</strong>. Se já houver uma tentativa concluída, o botão será
+                  <strong>Refazer avaliação</strong>.
+                </li>
+                <li>
+                  Na janela <strong>Como deseja realizar a avaliação?</strong>, selecione <strong>Prova online</strong>.
+                </li>
+                <li>Clique em <strong>Iniciar prova</strong>.</li>
+                <li>Leia cada questão, marque uma alternativa por questão e acompanhe o cronômetro.</li>
+                <li>Quando terminar, clique em <strong>Responder</strong> para enviar suas respostas.</li>
+              </ol>
+              <p>
+                A avaliação on-line tem limite de quatro horas. Ao zerar o cronômetro, o sistema tenta encerrar a
+                avaliação automaticamente. As respostas são enviadas quando a avaliação é finalizada; não feche nem
+                atualize a página antes de concluir.
+              </p>
+              <div class="alert alert-success mb-3">
+                <strong>Resultado esperado:</strong> a tela de resultado mostra quantas questões foram respondidas,
+                quantos acertos e erros houve e o tempo gasto. As alternativas corretas e o feedback ficam disponíveis
+                para revisão.
+              </div>
+              <div class="alert alert-danger mb-3">
+                <strong>E se der errado?</strong> Se uma resposta estiver faltando, volte à questão e marque uma
+                alternativa antes de enviar. Se a tentativa já terminou, abra <strong>Ver último resultado</strong> ou
+                use <strong>Refazer avaliação</strong>.
+              </div>
+            </article>
+            <figure class="figure d-block w-100 p-3 bg-white border rounded">
+              <img
+                class="figure-img img-fluid rounded border"
+                src="img/formato-avaliacao.png"
+                alt="Janela de escolha entre Prova online e Prova impressa." />
+              <figcaption class="figure-caption mt-2">
+                Janela real exibida antes de iniciar uma avaliação. Escolha
+                <strong>Prova online</strong> para responder na plataforma ou <strong>Prova impressa</strong> para
+                baixar o PDF.
+              </figcaption>
+            </figure>
+
+            <article class="card p-3 p-md-4 mb-3">
+              <h3 class="h5">Como baixar uma prova para imprimir</h3>
+              <p><strong>Para:</strong> qualquer conta autenticada.</p>
+              <h4 class="h6 fw-bold">Passo a passo</h4>
+              <ol>
+                <li>
+                  Abra <strong>Avaliações</strong> e selecione <strong>Provas</strong> ou <strong>Simulados</strong>.
+                </li>
+                <li>
+                  Na avaliação desejada, clique em <strong>Responder avaliação</strong> ou
+                  <strong>Refazer avaliação</strong>.
+                </li>
+                <li>Na janela de formato, selecione <strong>Prova impressa</strong>.</li>
+                <li>Clique em <strong>Iniciar prova</strong>.</li>
+                <li>Abra o PDF baixado e use a opção de impressão do leitor de PDF, se quiser uma cópia em papel.</li>
+              </ol>
+              <div class="alert alert-success mb-3">
+                <strong>Resultado esperado:</strong> o navegador baixa o PDF da avaliação para consulta ou impressão.
+              </div>
+              <div class="alert alert-danger mb-3">
+                <strong>E se der errado?</strong> Verifique a pasta de downloads do navegador e se ele bloqueou a
+                abertura de arquivos. A versão impressa não registra respostas na tentativa on-line.
+              </div>
+            </article>
+
+            <article class="card p-3 p-md-4 mb-3">
+              <h3 class="h5">Como consultar o resultado e refazer uma avaliação</h3>
+              <p><strong>Para:</strong> qualquer conta autenticada.</p>
+              <h4 class="h6 fw-bold">Passo a passo</h4>
+              <ol>
+                <li>Abra <strong>Avaliações</strong> e entre na aba correspondente.</li>
+                <li>
+                  Na avaliação já feita, clique em <strong>Ver último resultado</strong> para abrir a tentativa mais
+                  recente.
+                </li>
+                <li>
+                  Para iniciar outra tentativa, clique em <strong>Refazer avaliação</strong>, escolha o formato e clique
+                  em <strong>Iniciar prova</strong>.
+                </li>
+              </ol>
+              <div class="alert alert-success mb-3">
+                <strong>Resultado esperado:</strong> a página exibe o resumo da tentativa selecionada. Na lista, o
+                sistema mostra a situação da avaliação e oferece o link para o último resultado disponível.
+              </div>
+              <div class="alert alert-danger mb-3">
+                <strong>E se der errado?</strong> Se o link para resultado não aparecer, verifique se existe uma
+                avaliação on-line concluída. A lista fornece o acesso ao resultado mais recente, não um arquivo com
+                todas as tentativas anteriores.
+              </div>
+            </article>
+
+            <article class="card p-3 p-md-4 mb-3">
+              <h3 class="h5">Como acompanhar o desempenho de estudo</h3>
+              <p><strong>Para:</strong> qualquer conta autenticada.</p>
+              <h4 class="h6 fw-bold">Passo a passo</h4>
+              <ol>
+                <li>
+                  Abra <strong>Meu Desempenho</strong> no menu lateral ou consulte o resumo no
+                  <strong>Meu Painel</strong>.
+                </li>
+                <li>Confira os totais de questões respondidas, acertos e erros.</li>
+                <li>Na página <strong>Meu Desempenho</strong>, consulte o gráfico <strong>Acertos x erros</strong>.</li>
+                <li>
+                  Veja <strong>Desempenho por avaliação</strong> e a tabela
+                  <strong>Percentual de acertos por assunto</strong>.
+                </li>
+                <li>
+                  Consulte <strong>Questões realizadas por dia</strong> para acompanhar a atividade ao longo do tempo.
+                </li>
+              </ol>
+              <div class="alert alert-success mb-3">
+                <strong>Resultado esperado:</strong> os gráficos e totais refletem as respostas registradas na conta. Se
+                ainda não houver respostas, a tela informa que o histórico está vazio.
+              </div>
+              <div class="alert alert-danger mb-3">
+                <strong>E se der errado?</strong> Resolva algumas questões ou conclua uma avaliação e volte à página. Os
+                dados são pessoais e não aparecem antes de haver respostas registradas.
+              </div>
+            </article>
+
+            <article class="card p-3 p-md-4 mb-3">
+              <h3 class="h5">Como atualizar o perfil ou alterar a senha</h3>
+              <p><strong>Para:</strong> qualquer conta autenticada.</p>
+              <h4 class="h6 fw-bold">Passo a passo para o perfil</h4>
+              <ol>
+                <li>Clique no avatar no alto da tela e escolha <strong>Perfil</strong>.</li>
+                <li>Clique em <strong>Editar</strong>.</li>
+                <li>Atualize nome, sobrenome, e-mail ou foto, conforme necessário.</li>
+                <li>Clique em <strong>Salvar</strong>.</li>
+              </ol>
+              <h4 class="h6 fw-bold">Passo a passo para a senha</h4>
+              <ol>
+                <li>Abra o menu do avatar e escolha <strong>Alterar Senha</strong>.</li>
+                <li>Informe a senha atual e digite a nova senha nos campos solicitados.</li>
+                <li>Clique em <strong>Salvar nova senha</strong>.</li>
+              </ol>
+              <div class="alert alert-success mb-3">
+                <strong>Resultado esperado:</strong> ao atualizar o perfil, aparece <strong>Perfil atualizado!</strong>.
+                Ao alterar a senha, use a nova senha no próximo login.
+              </div>
+              <div class="alert alert-danger mb-3">
+                <strong>E se der errado?</strong> Confira os campos obrigatórios e as regras de senha. Se esqueceu a
+                senha atual, use <strong>Esqueci minha senha</strong> na tela de login.
+              </div>
+            </article>
+
+            <h3 class="h5">5.2 Administrador ou equipe com permissões</h3>
+            <p>
+              As telas abaixo ficam no <strong>Dashboard</strong>. Os nomes das permissões são controlados pelo sistema;
+              uma conta sem a permissão necessária não consegue concluir a ação. A navegação administrativa aparece no
+              menu para superusuários.
+            </p>
+
+            <article class="card p-3 p-md-4 mb-3">
+              <h3 class="h5">Como cadastrar, editar ou remover uma questão</h3>
+              <p><strong>Para:</strong> conta com as permissões de questão correspondentes ou superusuário.</p>
+              <h4 class="h6 fw-bold">Para cadastrar</h4>
+              <ol>
+                <li>Abra <strong>Dashboard</strong> e expanda <strong>Cadastro</strong>.</li>
+                <li>Escolha <strong>Questões</strong> e clique em <strong>Criar questão</strong>.</li>
+                <li>
+                  Na aba <strong>Dados da Questão</strong>, informe disciplina, assunto, dificuldade, fonte, ano e
+                  enunciado.
+                </li>
+                <li>Na aba <strong>Alternativas</strong>, preencha as alternativas e marque a correta.</li>
+                <li>
+                  Na aba <strong>Resoluções</strong>, preencha o gabarito comentado e, se houver, o endereço do vídeo de
+                  solução.
+                </li>
+                <li>Clique em <strong>Salvar</strong> no rodapé da janela.</li>
+              </ol>
+              <h4 class="h6 fw-bold">Para editar ou remover</h4>
+              <ol>
+                <li>
+                  Na lista de <strong>Questões</strong>, use <strong>Buscar questões</strong> se precisar localizar um
+                  registro.
+                </li>
+                <li>
+                  Na linha da questão, use o ícone de lápis para editar; altere os campos e clique em
+                  <strong>Salvar</strong>.
+                </li>
+                <li>
+                  Para excluir, use o ícone de lixeira, leia <strong>Confirmar exclusão</strong> e clique em
+                  <strong>Remover</strong>. Use <strong>Cancelar</strong> para desistir.
+                </li>
+              </ol>
+              <div class="alert alert-success mb-3">
+                <strong>Resultado esperado:</strong> a lista é atualizada e mostra uma mensagem de confirmação para
+                criação, atualização ou remoção.
+              </div>
+              <div class="alert alert-danger mb-3">
+                <strong>E se der errado?</strong> Revise os campos indicados na janela. Confira se a alternativa correta
+                foi marcada e se há uma disciplina selecionada antes de escolher assuntos.
+              </div>
+            </article>
+
+            <article class="card p-3 p-md-4 mb-3">
+              <h3 class="h5">Como cadastrar, editar ou remover uma avaliação</h3>
+              <p><strong>Para:</strong> conta com as permissões de avaliação correspondentes ou superusuário.</p>
+              <h4 class="h6 fw-bold">Passo a passo</h4>
+              <ol>
+                <li>
+                  Abra <strong>Dashboard</strong>, expanda <strong>Cadastro</strong> e escolha
+                  <strong>Avaliações</strong>.
+                </li>
+                <li>Clique em <strong>Criar avaliação</strong>.</li>
+                <li>
+                  Na aba <strong>Dados da Avaliação</strong>, informe os dados pedidos, incluindo tipo, fonte e ano.
+                </li>
+                <li>
+                  Abra <strong>Blocos de Questões</strong> e configure os blocos para selecionar questões por disciplina
+                  e assunto.
+                </li>
+                <li>Use <strong>Adicionar bloco de questões</strong> para incluir outro conjunto, se necessário.</li>
+                <li>Clique em <strong>Salvar</strong>.</li>
+                <li>
+                  Para editar, use o ícone de lápis na linha da avaliação; para remover, use a lixeira e confirme em
+                  <strong>Remover</strong>.
+                </li>
+              </ol>
+              <div class="alert alert-success mb-3">
+                <strong>Resultado esperado:</strong> a avaliação aparece na lista e fica disponível na área do estudante
+                conforme o tipo escolhido. A interface confirma a criação, atualização ou remoção.
+              </div>
+              <div class="alert alert-danger mb-3">
+                <strong>E se der errado?</strong> Confira os campos obrigatórios e os blocos. Verifique também se há
+                questões cadastradas que correspondam às seleções.
+              </div>
+            </article>
+
+            <article class="card p-3 p-md-4 mb-3">
+              <h3 class="h5">Como cadastrar, editar ou remover um texto de apoio</h3>
+              <p><strong>Para:</strong> conta com as permissões de texto de apoio correspondentes ou superusuário.</p>
+              <h4 class="h6 fw-bold">Passo a passo</h4>
+              <ol>
+                <li>
+                  Abra <strong>Dashboard</strong>, expanda <strong>Cadastro</strong> e escolha
+                  <strong>Textos de Apoio</strong>.
+                </li>
+                <li>Clique em <strong>Criar texto</strong> e informe o título e o conteúdo.</li>
+                <li>Associe as questões relacionadas, se aplicável, e clique em <strong>Salvar</strong>.</li>
+                <li>Para alterar, use o ícone de lápis na linha correspondente e salve.</li>
+                <li>Para excluir, use a lixeira e confirme em <strong>Remover</strong>.</li>
+              </ol>
+              <div class="alert alert-success mb-3">
+                <strong>Resultado esperado:</strong> a lista de textos é atualizada e apresenta uma mensagem de
+                confirmação.
+              </div>
+              <div class="alert alert-danger mb-3">
+                <strong>E se der errado?</strong> Confira os campos marcados e tente salvar novamente. Se não houver um
+                botão de criação ou edição, peça à administração a permissão correspondente.
+              </div>
+            </article>
+
+            <article class="card p-3 p-md-4 mb-3">
+              <h3 class="h5">Como administrar contas de usuário</h3>
+              <p><strong>Para:</strong> conta com permissões de usuário correspondentes ou superusuário.</p>
+              <h4 class="h6 fw-bold">Passo a passo</h4>
+              <ol>
+                <li>Abra <strong>Dashboard</strong> e escolha <strong>Usuários</strong>.</li>
+                <li>Use <strong>Buscar usuários</strong> para localizar pelo nome ou e-mail, se necessário.</li>
+                <li>
+                  Clique em <strong>Criar usuário</strong> para cadastrar ou use o ícone de lápis para atualizar nome,
+                  sobrenome, e-mail ou avatar.
+                </li>
+                <li>Clique em <strong>Salvar</strong> para concluir a criação ou atualização.</li>
+                <li>Para remover outra conta, use a lixeira e confirme em <strong>Remover</strong>.</li>
+              </ol>
+              <div class="alert alert-success mb-3">
+                <strong>Resultado esperado:</strong> a tabela de usuários reflete a alteração e mostra uma mensagem de
+                confirmação.
+              </div>
+              <div class="alert alert-danger mb-3">
+                <strong>E se der errado?</strong> A conta que está conectada não pode ser removida por essa tela. Se a
+                gestão de usuários não aparecer, a conta não tem as permissões necessárias.
+              </div>
+            </article>
+
+            <div class="alert alert-warning">
+              <strong>Limite da área administrativa:</strong> o Dashboard do projeto oferece gestão para questões,
+              avaliações, textos de apoio e usuários. Não há, nessa navegação, telas próprias para gerenciar disciplinas
+              ou fontes. A atribuição de permissões é feita pela administração do Django, fora do cadastro comum de
+              usuário.
+            </div>
+          </section>
+
+          <section id="mensagens" class="card p-3 p-md-4">
+            <h2 class="h3 border-bottom border-2 pb-2 mb-3">6. Mensagens do sistema</h2>
+            <p>
+              As mensagens aparecem como avisos na interface, normalmente depois de uma ação. Algumas mensagens de erro
+              de campo são exibidas junto do campo correspondente.
+            </p>
+            <div class="table-responsive">
+              <table class="table table-hover mb-0">
+                <thead>
+                  <tr>
+                    <th scope="col">Mensagem</th>
+                    <th scope="col">Significado e orientação</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Cadastro realizado com sucesso! Faça login para acessar o sistema.</th>
+                    <td>Conta criada. Volte à tela de login e entre usando o e-mail e a senha cadastrados.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Perfil atualizado!</th>
+                    <td>As alterações no perfil foram salvas.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      Questão criada com sucesso! / Questão atualizada com sucesso! / Questão removida com sucesso!
+                    </th>
+                    <td>
+                      A ação administrativa sobre a questão foi concluída. Confira a lista para confirmar o registro.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      Avaliação criada com sucesso! / Avaliação atualizada com sucesso! / Avaliação removida com
+                      sucesso!
+                    </th>
+                    <td>A ação sobre a prova ou simulado foi concluída.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Caderno atualizado com sucesso! / Caderno removido com sucesso!</th>
+                    <td>O caderno foi alterado ou removido. Ao remover, o cartão deixa a lista.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Comentário publicado com sucesso.</th>
+                    <td>O comentário foi publicado na questão.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Falha ao criar caderno! Verifique os dados fornecidos.</th>
+                    <td>Revise o nome e os filtros dos blocos. Corrija os campos indicados e tente novamente.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Falha ao atualizar caderno!</th>
+                    <td>Confira os dados alterados e tente salvar outra vez.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Selecione um caderno válido.</th>
+                    <td>Marque pelo menos um caderno disponível antes de salvar a associação da questão.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">⚠️ Esta questão não está mais disponível.</th>
+                    <td>
+                      A questão deixou de estar disponível enquanto a tela estava aberta. Atualize a lista e escolha
+                      outra.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">⚠️ Selecione um ASSUNTO nos filtros para exportar o PDF!</th>
+                    <td>Abra os filtros, selecione um assunto e tente baixar o PDF novamente.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Nenhuma questão encontrada com os filtros selecionados.</th>
+                    <td>Não há resultado para a combinação escolhida. Remova alguns filtros e faça uma nova busca.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      Falha ao criar questão! / Falha ao atualizar questão! / Falha ao criar avaliação! / Falha ao
+                      atualizar avaliação!
+                    </th>
+                    <td>
+                      Confira os campos marcados no formulário. Eles indicam o que precisa ser corrigido antes de
+                      salvar.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Não é possível remover o usuário logado!</th>
+                    <td>
+                      A tela impede que a conta conectada remova a si mesma. Para excluir outra conta, selecione o
+                      registro correto.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Verifique seu e-mail</th>
+                    <td>
+                      Foi exibida a confirmação do pedido de redefinição. Verifique caixa de entrada e spam; se a
+                      mensagem não chegar, peça suporte à equipe responsável.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Em uma janela de confirmação de exclusão, <strong>Cancelar</strong> fecha a confirmação sem apagar o
+              registro; <strong>Remover</strong> confirma a exclusão.
+            </p>
+          </section>
+
+          <section id="faq" class="card p-3 p-md-4">
+            <h2 class="h3 border-bottom border-2 pb-2 mb-3">7. Perguntas frequentes</h2>
+
+            <h3 class="h5">Não sei qual endereço abrir. Qual é o site?</h3>
+            <p>
+              Acesse o Gabarita IF pelo endereço
+              <a href="http://gabarita-if.spaincentral.cloudapp.azure.com/">
+                gabarita-if.spaincentral.cloudapp.azure.com
+              </a>
+              . O endereço <code>http://127.0.0.1:8000/</code> é somente para quem está executando uma instalação local.
+            </p>
+
+            <h3 class="h5">Posso entrar usando meu nome de usuário?</h3>
+            <p>Não. O campo de login usa o e-mail cadastrado. Digite o endereço de e-mail completo.</p>
+
+            <h3 class="h5">Não consigo criar a conta. O que devo conferir?</h3>
+            <p>
+              Confira se digitou um e-mail válido, se repetiu a mesma senha nos dois campos e se a senha atende aos
+              avisos de segurança exibidos.
+            </p>
+
+            <h3 class="h5">Não recebi o e-mail para redefinir a senha. E agora?</h3>
+            <p>
+              Confira a pasta de spam, aguarde alguns minutos e confirme que usou o e-mail associado à conta. Se não
+              chegar, o serviço de envio pode estar indisponível ou não configurado na instalação; entre em contato
+              pelos canais oficiais.
+            </p>
+
+            <h3 class="h5">Não aparecem questões depois de aplicar os filtros.</h3>
+            <p>
+              Clique em <strong>Limpar filtros</strong> e tente novamente com menos critérios. Para escolher assuntos,
+              selecione primeiro uma disciplina.
+            </p>
+
+            <h3 class="h5">Posso responder sem marcar uma alternativa?</h3>
+            <p>
+              Não. Marque uma alternativa e clique em <strong>Responder</strong>. O ícone de tesoura apenas ajuda a
+              eliminar visualmente uma opção; ele não envia a resposta.
+            </p>
+
+            <h3 class="h5">Minha resposta fica salva enquanto faço uma avaliação on-line?</h3>
+            <p>
+              A avaliação é concluída quando você envia o botão <strong>Responder</strong>. Evite fechar ou atualizar a
+              página durante a resolução. Se o cronômetro chegar a zero, o sistema tenta finalizar automaticamente.
+            </p>
+
+            <h3 class="h5">Como vejo uma avaliação que já fiz?</h3>
+            <p>
+              Abra <strong>Avaliações</strong> e clique em <strong>Ver último resultado</strong> no cartão
+              correspondente. A tela da lista aponta para o resultado mais recente.
+            </p>
+
+            <h3 class="h5">Uma avaliação impressa aparece nos meus resultados on-line?</h3>
+            <p>
+              Não. A opção <strong>Prova impressa</strong> baixa um PDF. Para registrar respostas e ver o resultado na
+              plataforma, escolha <strong>Prova online</strong>.
+            </p>
+
+            <h3 class="h5">Sou professor. Por que não vejo ferramentas de professor?</h3>
+            <p>
+              O projeto não implementa um perfil de professor separado. A área do estudante é a mesma para contas
+              autenticadas. As telas administrativas dependem de permissões concedidas pela administração.
+            </p>
+
+            <h3 class="h5">Um botão administrativo não aparece.</h3>
+            <p>
+              A conta pode não ter a permissão necessária. A solicitação deve ser encaminhada a quem administra o
+              sistema. O menu administrativo aparece para superusuários.
+            </p>
+
+            <h3 class="h5">O que acontece se eu remover um caderno?</h3>
+            <p>
+              O caderno é removido da sua lista. Antes de confirmar, verifique se selecionou o item correto; use
+              <strong>Cancelar</strong> para manter o caderno.
+            </p>
+          </section>
+
+          <section id="contato" class="card p-3 p-md-4">
+            <h2 class="h3 border-bottom border-2 pb-2 mb-3">8. Contato</h2>
+            <p>
+              A página pública do projeto apresenta estes canais. Use-os para pedir orientação ou comunicar um problema:
+            </p>
+            <ul>
+              <li>
+                <a href="https://api.whatsapp.com/send?phone=5584996596574">WhatsApp do Gabarita IF</a>
+              </li>
+              <li><a href="https://www.instagram.com/gabaritaif/">Instagram @gabaritaif</a></li>
+            </ul>
+            <p>
+              Ao pedir ajuda, informe qual página estava usando, o que tentou fazer e a mensagem apresentada. Não envie
+              sua senha. Se anexar uma captura de tela, oculte e-mails, nomes e quaisquer dados pessoais.
+            </p>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <footer class="text-center text-body-secondary py-4">
+      Manual preparado a partir da interface e das funcionalidades presentes no Gabarita IF.
+    </footer>
+  </body>
+</html>
