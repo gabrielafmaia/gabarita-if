@@ -142,6 +142,22 @@ erDiagram
     RESPOSTA_AVALIACAO ||--o{ RESPOSTA_QUESTAO : agrupa
 ```
 
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+
+  const diagrams = [];
+  for (const codeBlock of document.querySelectorAll("code.language-mermaid")) {
+    const diagram = document.createElement("pre");
+    diagram.className = "mermaid";
+    diagram.textContent = codeBlock.textContent;
+    codeBlock.closest("pre").replaceWith(diagram);
+    diagrams.push(diagram);
+  }
+
+  mermaid.initialize({ startOnLoad: false, securityLevel: "strict" });
+  await mermaid.run({ nodes: diagrams });
+</script>
+
 `QuestaoAssunto` implementa a relação entre questões e assuntos. `Caderno` e
 `Avaliacao` associam várias questões; respostas guardam as tentativas dos
 usuários. `TextoApoio` reúne material de apoio associado a questões.
