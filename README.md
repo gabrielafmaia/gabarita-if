@@ -12,7 +12,7 @@ praticar e acompanhar o desempenho.
 
 ## Documentação e materiais
 
-[Clique aqui](docs/index.md) para acessar a documentação do projeto.
+[Clique aqui](https://gabrielafmaia.github.io/gabarita-if/) para acessar a documentação do projeto.
 
 ## Colaboradores
 
